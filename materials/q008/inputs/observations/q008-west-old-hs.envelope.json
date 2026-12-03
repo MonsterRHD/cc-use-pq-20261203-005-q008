@@ -1,0 +1,49 @@
+{
+  "body": {
+    "id": "q008-west-old-hs",
+    "observer": "desk-west",
+    "scope": {
+      "site": "market-west",
+      "service": "appointments",
+      "profile": "current"
+    },
+    "capturedAt": "2026-12-03T07:04:00.000Z",
+    "sni": "slots.west.example",
+    "endpoint": "ep-shared-01",
+    "clock": {
+      "offsetLowSeconds": -2,
+      "offsetHighSeconds": 2,
+      "driftPpm": 0
+    },
+    "reply": {
+      "kind": "handshake",
+      "anchor": "a9f617fe51139514fa5574096f63c54eaefdca6ff3f1e158a36343949e06b045",
+      "pathVerified": true,
+      "tlsVersion": "TLSv1.2",
+      "cipher": "aes-128-gcm",
+      "chain": [
+        {
+          "id": "e8b8714d9d05b75fb0c44310ecd41b3572079c3ec03721617f6e9a6a7ab93ed5",
+          "issuer": "b1d699bdec66ec536269dc34dbc3a903705c78159eb0d0c9e975013ce1e53869",
+          "notBefore": "2026-12-03T05:00:00.000Z",
+          "notAfter": "2026-12-03T12:00:00.000Z",
+          "signature": "rsa-sha256",
+          "usage": "server",
+          "names": [
+            "slots.west.example"
+          ]
+        },
+        {
+          "id": "b1d699bdec66ec536269dc34dbc3a903705c78159eb0d0c9e975013ce1e53869",
+          "issuer": "a9f617fe51139514fa5574096f63c54eaefdca6ff3f1e158a36343949e06b045",
+          "notBefore": "2026-12-03T05:00:00.000Z",
+          "notAfter": "2026-12-03T12:00:00.000Z",
+          "signature": "rsa-sha256",
+          "usage": "ca",
+          "names": []
+        }
+      ]
+    }
+  },
+  "signature": "UOB4_h-sprTobHbmU7uPgaUFUxW7gTn6KbgDRc-xj6544bReZTHV-U9sw16PzFKAFaz84_us3ntAYm74KFadAw"
+}

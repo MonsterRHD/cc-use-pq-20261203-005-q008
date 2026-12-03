@@ -61,10 +61,14 @@ function parseReply(raw) {
 export function decodeEnvelope(raw) {
   record(raw, 'envelope', ['body', 'signature']);
   const { body } = raw;
-  record(body, 'body', ['id', 'observer', 'scope', 'capturedAt', 'sni', 'clock', 'reply']);
+  // `endpoint` optionally names the concrete access point the handshake came
+  // from. The service hostname (SNI) is shared by the old and new points, so
+  // without this discriminator evidence can only be attributed to the scope.
+  record(body, 'body', ['id', 'observer', 'scope', 'capturedAt', 'sni', 'clock', 'reply'], ['endpoint']);
   identifier(body.id, 'body.id');
   identifier(body.observer, 'body.observer');
   parseScope(body.scope, 'body.scope');
+  if (Object.hasOwn(body, 'endpoint')) identifier(body.endpoint, 'body.endpoint');
   const capturedAt = utc(body.capturedAt, 'body.capturedAt');
   dnsName(body.sni, 'body.sni');
   parseClock(body.clock);
@@ -92,5 +96,6 @@ export function observationIdentity(receipt) {
     scope: body.scope,
     capturedAt: body.capturedAt,
     digest: receipt.digest,
+    ...(Object.hasOwn(body, 'endpoint') ? { endpoint: body.endpoint } : {}),
   };
 }

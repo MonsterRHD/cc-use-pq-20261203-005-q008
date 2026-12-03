@@ -1,0 +1,2267 @@
+{
+  "task": "pq-20261203-005-q008",
+  "generatedAt": "2026-12-03T09:47:52.573Z",
+  "baseTime": "2026-12-03T07:00:00.000Z",
+  "materials": {
+    "inputRoot": "/workspace/materials/q008/inputs",
+    "resultRoot": "/workspace/materials/q008/result",
+    "database": "/workspace/materials/q008/state/q008.sqlite"
+  },
+  "steps": [
+    {
+      "n": 1,
+      "phase": "初始化政策",
+      "minute": 0,
+      "at": "2026-12-03T07:00:00.000Z",
+      "command": "initialize",
+      "request": {
+        "id": "q008-policy-20261203",
+        "effectiveAt": "2026-12-03T07:00:00.000Z",
+        "observers": [
+          {
+            "id": "desk-west",
+            "publicKey": "MCowBQYDK2VwAyEAq3eizJB57wkr6KBJk6-vNm2L7p43g4sc5u_XSJUWH-8",
+            "sites": [
+              "market-west"
+            ]
+          },
+          {
+            "id": "desk-north",
+            "publicKey": "MCowBQYDK2VwAyEAPGCNnJ3YUsdr8bR2yjcXwGtT2AMY2c1QXGZ5inUUWNA",
+            "sites": [
+              "market-north"
+            ]
+          },
+          {
+            "id": "desk-south",
+            "publicKey": "MCowBQYDK2VwAyEAWm7VNXBmE2IG-GEgo3TBicAaGgm9hAOvt1pZ0E91nQY",
+            "sites": [
+              "market-south"
+            ]
+          }
+        ],
+        "profiles": [
+          {
+            "id": "current",
+            "roots": [
+              "22272374c693a83bc929fc1d33f9329fec079d96c112e75d290b79462bab0124"
+            ],
+            "versions": [
+              "TLSv1.2",
+              "TLSv1.3"
+            ],
+            "signatures": [
+              "ecdsa-sha256",
+              "rsa-sha256"
+            ],
+            "ciphers": [
+              "aes-128-gcm",
+              "aes-256-gcm"
+            ],
+            "maxChain": 3,
+            "maxEvidenceMinutes": 180,
+            "maxClockUncertaintySeconds": 60,
+            "minimumRemainingMinutes": 15
+          },
+          {
+            "id": "legacy-access",
+            "roots": [
+              "a9f617fe51139514fa5574096f63c54eaefdca6ff3f1e158a36343949e06b045"
+            ],
+            "versions": [
+              "TLSv1.2"
+            ],
+            "signatures": [
+              "rsa-sha256"
+            ],
+            "ciphers": [
+              "aes-128-gcm"
+            ],
+            "maxChain": 3,
+            "maxEvidenceMinutes": 180,
+            "maxClockUncertaintySeconds": 60,
+            "minimumRemainingMinutes": 15
+          }
+        ],
+        "sites": [
+          {
+            "id": "market-west",
+            "services": [
+              {
+                "id": "appointments",
+                "hostname": "slots.west.example",
+                "profiles": [
+                  "current"
+                ]
+              }
+            ]
+          },
+          {
+            "id": "market-north",
+            "services": [
+              {
+                "id": "appointments",
+                "hostname": "slots.north.example",
+                "profiles": [
+                  "legacy-access"
+                ]
+              }
+            ]
+          },
+          {
+            "id": "market-south",
+            "services": [
+              {
+                "id": "appointments",
+                "hostname": "slots.south.example",
+                "profiles": [
+                  "current"
+                ]
+              }
+            ]
+          }
+        ]
+      },
+      "response": {
+        "policy": "q008-policy-20261203",
+        "sequence": 1,
+        "digest": "a3a281c4e42497a5d3d273750b68b477807eeac316f97cbd04a17c8b2c927e41"
+      }
+    },
+    {
+      "n": 2,
+      "phase": "登记接入点 ep-shared-01@market-west",
+      "minute": 1,
+      "at": "2026-12-03T07:01:00.000Z",
+      "command": "endpoint-register",
+      "request": {
+        "id": "ep-shared-01",
+        "operator": "ops-west",
+        "site": "market-west",
+        "service": "appointments",
+        "hostname": "slots.west.example",
+        "address": "203.0.113.10:8443",
+        "label": "西场站旧接入点：旧根配置的共享网关（与北场站同一接入点标识）",
+        "state": "active",
+        "approved": false,
+        "basis": "grandfathered:2026-01 旧核准（legacy-access 旧配置），西场站现行 current 组不再获准",
+        "profiles": [
+          "current"
+        ]
+      },
+      "response": {
+        "sequence": 2,
+        "key": "market-west/appointments/ep-shared-01",
+        "id": "ep-shared-01",
+        "site": "market-west",
+        "service": "appointments",
+        "state": "active",
+        "approved": false,
+        "policy": "q008-policy-20261203"
+      }
+    },
+    {
+      "n": 3,
+      "phase": "登记接入点 ep-west-new@market-west",
+      "minute": 1,
+      "at": "2026-12-03T07:01:00.000Z",
+      "command": "endpoint-register",
+      "request": {
+        "id": "ep-west-new",
+        "operator": "ops-west",
+        "site": "market-west",
+        "service": "appointments",
+        "hostname": "slots.west.example",
+        "address": "203.0.113.20:8443",
+        "label": "西场站新接入点：现行根与现代套件",
+        "state": "planned",
+        "approved": true,
+        "basis": "q008-rollout-approval-2026-12-03",
+        "profiles": [
+          "current"
+        ]
+      },
+      "response": {
+        "sequence": 3,
+        "key": "market-west/appointments/ep-west-new",
+        "id": "ep-west-new",
+        "site": "market-west",
+        "service": "appointments",
+        "state": "planned",
+        "approved": true,
+        "policy": "q008-policy-20261203"
+      }
+    },
+    {
+      "n": 4,
+      "phase": "登记接入点 ep-shared-01@market-north",
+      "minute": 1,
+      "at": "2026-12-03T07:01:00.000Z",
+      "command": "endpoint-register",
+      "request": {
+        "id": "ep-shared-01",
+        "operator": "ops-north",
+        "site": "market-north",
+        "service": "appointments",
+        "hostname": "slots.north.example",
+        "address": "203.0.113.10:8443",
+        "label": "北场站仍在送流的同一共享接入点（本站 legacy-access 组仍获准）",
+        "state": "active",
+        "approved": true,
+        "basis": "north-legacy-approval-2026-11",
+        "profiles": [
+          "legacy-access"
+        ]
+      },
+      "response": {
+        "sequence": 4,
+        "key": "market-north/appointments/ep-shared-01",
+        "id": "ep-shared-01",
+        "site": "market-north",
+        "service": "appointments",
+        "state": "active",
+        "approved": true,
+        "policy": "q008-policy-20261203"
+      }
+    },
+    {
+      "n": 5,
+      "phase": "登记接入点 ep-south-old@market-south",
+      "minute": 1,
+      "at": "2026-12-03T07:01:00.000Z",
+      "command": "endpoint-register",
+      "request": {
+        "id": "ep-south-old",
+        "operator": "ops-south",
+        "site": "market-south",
+        "service": "appointments",
+        "hostname": "slots.south.example",
+        "address": "203.0.113.31:8443",
+        "label": "南场站既有接入点",
+        "state": "active",
+        "approved": true,
+        "basis": "south-approval-2026-10",
+        "profiles": [
+          "current"
+        ]
+      },
+      "response": {
+        "sequence": 5,
+        "key": "market-south/appointments/ep-south-old",
+        "id": "ep-south-old",
+        "site": "market-south",
+        "service": "appointments",
+        "state": "active",
+        "approved": true,
+        "policy": "q008-policy-20261203"
+      }
+    },
+    {
+      "n": 6,
+      "phase": "登记接入点 ep-south-new@market-south",
+      "minute": 1,
+      "at": "2026-12-03T07:01:00.000Z",
+      "command": "endpoint-register",
+      "request": {
+        "id": "ep-south-new",
+        "operator": "ops-south",
+        "site": "market-south",
+        "service": "appointments",
+        "hostname": "slots.south.example",
+        "address": "203.0.113.32:8443",
+        "label": "南场站新接入点（已登记并进入分派，尚未取得握手观察）",
+        "state": "active",
+        "approved": true,
+        "basis": "south-approval-2026-12",
+        "profiles": [
+          "current"
+        ]
+      },
+      "response": {
+        "sequence": 6,
+        "key": "market-south/appointments/ep-south-new",
+        "id": "ep-south-new",
+        "site": "market-south",
+        "service": "appointments",
+        "state": "active",
+        "approved": true,
+        "policy": "q008-policy-20261203"
+      }
+    },
+    {
+      "n": 7,
+      "phase": "路由分派 q008-route-west-r1",
+      "minute": 2,
+      "at": "2026-12-03T07:02:00.000Z",
+      "command": "routing-register",
+      "request": {
+        "id": "q008-route-west-r1",
+        "operator": "dispatch-ops",
+        "effectiveAt": "2026-12-03T07:02:00.000Z",
+        "site": "market-west",
+        "service": "appointments",
+        "assignments": [
+          {
+            "profile": "current",
+            "endpoints": [
+              "ep-shared-01",
+              "ep-west-new"
+            ]
+          }
+        ],
+        "note": "合成路由分派说明：同一主机名 slots.west.example 后两处可选接入点分流，终端可能被分到旧点或新点"
+      },
+      "response": {
+        "sequence": 7,
+        "id": "q008-route-west-r1",
+        "site": "market-west",
+        "service": "appointments",
+        "effectiveAt": "2026-12-03T07:02:00.000Z",
+        "assignments": [
+          {
+            "profile": "current",
+            "endpoints": [
+              "ep-shared-01",
+              "ep-west-new"
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "n": 8,
+      "phase": "路由分派 q008-route-north-r1",
+      "minute": 2,
+      "at": "2026-12-03T07:02:00.000Z",
+      "command": "routing-register",
+      "request": {
+        "id": "q008-route-north-r1",
+        "operator": "dispatch-ops",
+        "effectiveAt": "2026-12-03T07:02:00.000Z",
+        "site": "market-north",
+        "service": "appointments",
+        "assignments": [
+          {
+            "profile": "legacy-access",
+            "endpoints": [
+              "ep-shared-01"
+            ]
+          }
+        ],
+        "note": "北场站分派仍指向共享接入点 ep-shared-01"
+      },
+      "response": {
+        "sequence": 8,
+        "id": "q008-route-north-r1",
+        "site": "market-north",
+        "service": "appointments",
+        "effectiveAt": "2026-12-03T07:02:00.000Z",
+        "assignments": [
+          {
+            "profile": "legacy-access",
+            "endpoints": [
+              "ep-shared-01"
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "n": 9,
+      "phase": "路由分派 q008-route-south-r1",
+      "minute": 3,
+      "at": "2026-12-03T07:03:00.000Z",
+      "command": "routing-register",
+      "request": {
+        "id": "q008-route-south-r1",
+        "operator": "dispatch-ops",
+        "effectiveAt": "2026-12-03T07:03:00.000Z",
+        "site": "market-south",
+        "service": "appointments",
+        "assignments": [
+          {
+            "profile": "current",
+            "endpoints": [
+              "ep-south-old",
+              "ep-south-new"
+            ]
+          }
+        ],
+        "note": "南场站分派包含新旧两点；新点证据暂缺"
+      },
+      "response": {
+        "sequence": 9,
+        "id": "q008-route-south-r1",
+        "site": "market-south",
+        "service": "appointments",
+        "effectiveAt": "2026-12-03T07:03:00.000Z",
+        "assignments": [
+          {
+            "profile": "current",
+            "endpoints": [
+              "ep-south-old",
+              "ep-south-new"
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "n": 10,
+      "phase": "登记旧点握手观察",
+      "minute": 4,
+      "at": "2026-12-03T07:04:00.000Z",
+      "command": "ingest",
+      "request": {
+        "body": {
+          "id": "q008-west-old-hs",
+          "observer": "desk-west",
+          "scope": {
+            "site": "market-west",
+            "service": "appointments",
+            "profile": "current"
+          },
+          "capturedAt": "2026-12-03T07:04:00.000Z",
+          "sni": "slots.west.example",
+          "endpoint": "ep-shared-01",
+          "clock": {
+            "offsetLowSeconds": -2,
+            "offsetHighSeconds": 2,
+            "driftPpm": 0
+          },
+          "reply": {
+            "kind": "handshake",
+            "anchor": "a9f617fe51139514fa5574096f63c54eaefdca6ff3f1e158a36343949e06b045",
+            "pathVerified": true,
+            "tlsVersion": "TLSv1.2",
+            "cipher": "aes-128-gcm",
+            "chain": [
+              {
+                "id": "e8b8714d9d05b75fb0c44310ecd41b3572079c3ec03721617f6e9a6a7ab93ed5",
+                "issuer": "b1d699bdec66ec536269dc34dbc3a903705c78159eb0d0c9e975013ce1e53869",
+                "notBefore": "2026-12-03T05:00:00.000Z",
+                "notAfter": "2026-12-03T12:00:00.000Z",
+                "signature": "rsa-sha256",
+                "usage": "server",
+                "names": [
+                  "slots.west.example"
+                ]
+              },
+              {
+                "id": "b1d699bdec66ec536269dc34dbc3a903705c78159eb0d0c9e975013ce1e53869",
+                "issuer": "a9f617fe51139514fa5574096f63c54eaefdca6ff3f1e158a36343949e06b045",
+                "notBefore": "2026-12-03T05:00:00.000Z",
+                "notAfter": "2026-12-03T12:00:00.000Z",
+                "signature": "rsa-sha256",
+                "usage": "ca",
+                "names": []
+              }
+            ]
+          }
+        },
+        "signature": "UOB4_h-sprTobHbmU7uPgaUFUxW7gTn6KbgDRc-xj6544bReZTHV-U9sw16PzFKAFaz84_us3ntAYm74KFadAw"
+      },
+      "response": {
+        "duplicate": false,
+        "sequence": 10,
+        "id": "q008-west-old-hs",
+        "observer": "desk-west",
+        "scope": {
+          "site": "market-west",
+          "service": "appointments",
+          "profile": "current"
+        },
+        "capturedAt": "2026-12-03T07:04:00.000Z",
+        "digest": "834a187dfba11a9f820147fa3d616106ef8cbec4612306e3e0283b6fb9498f8f",
+        "endpoint": "ep-shared-01",
+        "policy": "q008-policy-20261203",
+        "recordedAt": "2026-12-03T07:04:00.000Z",
+        "verdict": {
+          "kind": "blocked",
+          "reasons": [
+            "anchor_not_allowed"
+          ],
+          "leaf": "e8b8714d9d05b75fb0c44310ecd41b3572079c3ec03721617f6e9a6a7ab93ed5",
+          "anchor": "a9f617fe51139514fa5574096f63c54eaefdca6ff3f1e158a36343949e06b045",
+          "chain": [
+            "e8b8714d9d05b75fb0c44310ecd41b3572079c3ec03721617f6e9a6a7ab93ed5",
+            "b1d699bdec66ec536269dc34dbc3a903705c78159eb0d0c9e975013ce1e53869"
+          ]
+        }
+      }
+    },
+    {
+      "n": 11,
+      "phase": "覆盖核对（启用前）",
+      "minute": 5,
+      "at": "2026-12-03T07:05:00.000Z",
+      "command": "endpoint-coverage",
+      "request": {
+        "site": "market-west",
+        "service": "appointments",
+        "profile": "current"
+      },
+      "response": {
+        "site": "market-west",
+        "reference": "2026-12-03T07:05:00.000Z",
+        "knownAt": "2026-12-03T07:05:00.000Z",
+        "policy": "q008-policy-20261203",
+        "scopes": [
+          {
+            "scope": {
+              "site": "market-west",
+              "service": "appointments",
+              "profile": "current"
+            },
+            "policy": "q008-policy-20261203",
+            "reference": "2026-12-03T07:05:00.000Z",
+            "knownAt": "2026-12-03T07:05:00.000Z",
+            "routing": {
+              "source": "routing",
+              "id": "q008-route-west-r1",
+              "effectiveAt": "2026-12-03T07:02:00.000Z"
+            },
+            "endpoints": [
+              {
+                "endpoint": "ep-shared-01",
+                "registered": true,
+                "state": "active",
+                "approved": false,
+                "basis": "grandfathered:2026-01 旧核准（legacy-access 旧配置），西场站现行 current 组不再获准",
+                "hostname": "slots.west.example",
+                "address": "203.0.113.10:8443",
+                "label": "西场站旧接入点：旧根配置的共享网关（与北场站同一接入点标识）",
+                "profiles": [
+                  "current"
+                ],
+                "covered": false,
+                "status": "not_approved",
+                "reasons": [
+                  "endpoint_not_approved",
+                  "anchor_not_allowed"
+                ],
+                "routeSource": "routing",
+                "routeId": "q008-route-west-r1",
+                "evidence": {
+                  "kind": "blocked",
+                  "evidenceIds": [
+                    "q008-west-old-hs"
+                  ],
+                  "capturedAt": "2026-12-03T07:04:00.000Z",
+                  "leaf": "e8b8714d9d05b75fb0c44310ecd41b3572079c3ec03721617f6e9a6a7ab93ed5",
+                  "anchor": "a9f617fe51139514fa5574096f63c54eaefdca6ff3f1e158a36343949e06b045",
+                  "usableUntil": null,
+                  "reasons": [
+                    "anchor_not_allowed"
+                  ]
+                }
+              },
+              {
+                "endpoint": "ep-west-new",
+                "registered": true,
+                "state": "planned",
+                "approved": true,
+                "basis": "q008-rollout-approval-2026-12-03",
+                "hostname": "slots.west.example",
+                "address": "203.0.113.20:8443",
+                "label": "西场站新接入点：现行根与现代套件",
+                "profiles": [
+                  "current"
+                ],
+                "covered": false,
+                "status": "missing_evidence",
+                "reasons": [
+                  "endpoint_planned",
+                  "no_endpoint_evidence"
+                ],
+                "routeSource": "routing",
+                "routeId": "q008-route-west-r1",
+                "evidence": null
+              }
+            ],
+            "ready": false,
+            "kind": "not_approved",
+            "missingEndpoints": [
+              {
+                "endpoint": "ep-shared-01",
+                "status": "not_approved",
+                "reasons": [
+                  "endpoint_not_approved",
+                  "anchor_not_allowed"
+                ]
+              },
+              {
+                "endpoint": "ep-west-new",
+                "status": "missing_evidence",
+                "reasons": [
+                  "endpoint_planned",
+                  "no_endpoint_evidence"
+                ]
+              }
+            ],
+            "evidenceAttribution": {
+              "attributed": 1,
+              "unattributed": 0
+            }
+          }
+        ]
+      }
+    },
+    {
+      "n": 12,
+      "phase": "登记旧点处置事项",
+      "minute": 5,
+      "at": "2026-12-03T07:05:00.000Z",
+      "command": "finding-open",
+      "request": {
+        "id": "q008-finding-west-old",
+        "operator": "duty-west",
+        "owner": "net-west",
+        "scope": {
+          "site": "market-west",
+          "service": "appointments",
+          "profile": "current"
+        }
+      },
+      "response": {
+        "id": "q008-finding-west-old",
+        "sequence": 11,
+        "snapshot": {
+          "policy": "q008-policy-20261203",
+          "at": "2026-12-03T07:05:00.000Z",
+          "scope": {
+            "site": "market-west",
+            "service": "appointments",
+            "profile": "current"
+          },
+          "knownAt": "2026-12-03T07:05:00.000Z",
+          "capturedAt": "2026-12-03T07:04:00.000Z",
+          "evidenceIds": [
+            "q008-west-old-hs"
+          ],
+          "kind": "blocked",
+          "reasons": [
+            "anchor_not_allowed"
+          ],
+          "leaf": "e8b8714d9d05b75fb0c44310ecd41b3572079c3ec03721617f6e9a6a7ab93ed5",
+          "anchor": "a9f617fe51139514fa5574096f63c54eaefdca6ff3f1e158a36343949e06b045",
+          "chain": [
+            "e8b8714d9d05b75fb0c44310ecd41b3572079c3ec03721617f6e9a6a7ab93ed5",
+            "b1d699bdec66ec536269dc34dbc3a903705c78159eb0d0c9e975013ce1e53869"
+          ]
+        }
+      }
+    },
+    {
+      "n": 13,
+      "phase": "登记新点握手观察",
+      "minute": 6,
+      "at": "2026-12-03T07:06:00.000Z",
+      "command": "ingest",
+      "request": {
+        "body": {
+          "id": "q008-west-new-hs",
+          "observer": "desk-west",
+          "scope": {
+            "site": "market-west",
+            "service": "appointments",
+            "profile": "current"
+          },
+          "capturedAt": "2026-12-03T07:06:00.000Z",
+          "sni": "slots.west.example",
+          "endpoint": "ep-west-new",
+          "clock": {
+            "offsetLowSeconds": -2,
+            "offsetHighSeconds": 2,
+            "driftPpm": 0
+          },
+          "reply": {
+            "kind": "handshake",
+            "anchor": "22272374c693a83bc929fc1d33f9329fec079d96c112e75d290b79462bab0124",
+            "pathVerified": true,
+            "tlsVersion": "TLSv1.3",
+            "cipher": "aes-128-gcm",
+            "chain": [
+              {
+                "id": "da1a5a7a5d1e73fe0e07f30b3823ec3a7f2778ce04631c61526b2e8ed30169a1",
+                "issuer": "0b9b6912a77833769e781b04b0a6f3e94caa7d3d5966df0656d618de138e59e4",
+                "notBefore": "2026-12-03T05:00:00.000Z",
+                "notAfter": "2026-12-03T12:00:00.000Z",
+                "signature": "ecdsa-sha256",
+                "usage": "server",
+                "names": [
+                  "slots.west.example"
+                ]
+              },
+              {
+                "id": "0b9b6912a77833769e781b04b0a6f3e94caa7d3d5966df0656d618de138e59e4",
+                "issuer": "22272374c693a83bc929fc1d33f9329fec079d96c112e75d290b79462bab0124",
+                "notBefore": "2026-12-03T05:00:00.000Z",
+                "notAfter": "2026-12-03T12:00:00.000Z",
+                "signature": "ecdsa-sha256",
+                "usage": "ca",
+                "names": []
+              }
+            ]
+          }
+        },
+        "signature": "cfn7Oa1nTlJy6fzMTDFjfDniaCFAqeghSiNYYEqALiP6I5gSIPLR_7iVSDrS-8sssWCgQrUaWmwH8FtzL4EuCg"
+      },
+      "response": {
+        "duplicate": false,
+        "sequence": 12,
+        "id": "q008-west-new-hs",
+        "observer": "desk-west",
+        "scope": {
+          "site": "market-west",
+          "service": "appointments",
+          "profile": "current"
+        },
+        "capturedAt": "2026-12-03T07:06:00.000Z",
+        "digest": "592041e44d4af69e4523732dcc87a1cc2dab7a57c794bd0de88d2020d8949b01",
+        "endpoint": "ep-west-new",
+        "policy": "q008-policy-20261203",
+        "recordedAt": "2026-12-03T07:06:00.000Z",
+        "verdict": {
+          "kind": "safe",
+          "usableFrom": "2026-12-03T07:06:00.000Z",
+          "usableUntil": "2026-12-03T10:06:00.000Z",
+          "limitedBy": "evidence_expiry",
+          "remainingMs": 10800000,
+          "terminalEarliest": "2026-12-03T07:05:58.000Z",
+          "terminalLatest": "2026-12-03T07:06:02.000Z",
+          "leaf": "da1a5a7a5d1e73fe0e07f30b3823ec3a7f2778ce04631c61526b2e8ed30169a1",
+          "anchor": "22272374c693a83bc929fc1d33f9329fec079d96c112e75d290b79462bab0124",
+          "chain": [
+            "da1a5a7a5d1e73fe0e07f30b3823ec3a7f2778ce04631c61526b2e8ed30169a1",
+            "0b9b6912a77833769e781b04b0a6f3e94caa7d3d5966df0656d618de138e59e4"
+          ]
+        }
+      }
+    },
+    {
+      "n": 14,
+      "phase": "启用新接入点",
+      "minute": 7,
+      "at": "2026-12-03T07:07:00.000Z",
+      "command": "endpoint-activate",
+      "request": {
+        "id": "ep-west-new",
+        "operator": "ops-west",
+        "site": "market-west",
+        "service": "appointments"
+      },
+      "response": {
+        "sequence": 13,
+        "key": "market-west/appointments/ep-west-new",
+        "id": "ep-west-new",
+        "site": "market-west",
+        "service": "appointments",
+        "state": "active",
+        "crossSite": []
+      }
+    },
+    {
+      "n": 15,
+      "phase": "重复启用被拒（负向）",
+      "minute": 7,
+      "at": "2026-12-03T07:07:00.000Z",
+      "command": "endpoint-activate",
+      "request": {
+        "id": "ep-west-new",
+        "operator": "ops-west",
+        "site": "market-west",
+        "service": "appointments"
+      },
+      "stderr": "{\"error\":\"invalid_endpoint_state\",\"message\":\"只有计划（planned）状态的接入点可以启用\"}",
+      "error": {
+        "error": "invalid_endpoint_state",
+        "message": "只有计划（planned）状态的接入点可以启用"
+      }
+    },
+    {
+      "n": 16,
+      "phase": "割接前逐点覆盖核对",
+      "minute": 8,
+      "at": "2026-12-03T07:08:00.000Z",
+      "command": "endpoint-coverage",
+      "request": {
+        "site": "market-west",
+        "service": "appointments",
+        "profile": "current"
+      },
+      "response": {
+        "site": "market-west",
+        "reference": "2026-12-03T07:08:00.000Z",
+        "knownAt": "2026-12-03T07:08:00.000Z",
+        "policy": "q008-policy-20261203",
+        "scopes": [
+          {
+            "scope": {
+              "site": "market-west",
+              "service": "appointments",
+              "profile": "current"
+            },
+            "policy": "q008-policy-20261203",
+            "reference": "2026-12-03T07:08:00.000Z",
+            "knownAt": "2026-12-03T07:08:00.000Z",
+            "routing": {
+              "source": "routing",
+              "id": "q008-route-west-r1",
+              "effectiveAt": "2026-12-03T07:02:00.000Z"
+            },
+            "endpoints": [
+              {
+                "endpoint": "ep-shared-01",
+                "registered": true,
+                "state": "active",
+                "approved": false,
+                "basis": "grandfathered:2026-01 旧核准（legacy-access 旧配置），西场站现行 current 组不再获准",
+                "hostname": "slots.west.example",
+                "address": "203.0.113.10:8443",
+                "label": "西场站旧接入点：旧根配置的共享网关（与北场站同一接入点标识）",
+                "profiles": [
+                  "current"
+                ],
+                "covered": false,
+                "status": "not_approved",
+                "reasons": [
+                  "anchor_not_allowed",
+                  "endpoint_not_approved"
+                ],
+                "routeSource": "routing",
+                "routeId": "q008-route-west-r1",
+                "evidence": {
+                  "kind": "blocked",
+                  "evidenceIds": [
+                    "q008-west-old-hs"
+                  ],
+                  "capturedAt": "2026-12-03T07:04:00.000Z",
+                  "leaf": "e8b8714d9d05b75fb0c44310ecd41b3572079c3ec03721617f6e9a6a7ab93ed5",
+                  "anchor": "a9f617fe51139514fa5574096f63c54eaefdca6ff3f1e158a36343949e06b045",
+                  "usableUntil": null,
+                  "reasons": [
+                    "anchor_not_allowed"
+                  ]
+                }
+              },
+              {
+                "endpoint": "ep-west-new",
+                "registered": true,
+                "state": "active",
+                "approved": true,
+                "basis": "q008-rollout-approval-2026-12-03",
+                "hostname": "slots.west.example",
+                "address": "203.0.113.20:8443",
+                "label": "西场站新接入点：现行根与现代套件",
+                "profiles": [
+                  "current"
+                ],
+                "covered": true,
+                "status": "safe",
+                "reasons": [],
+                "routeSource": "routing",
+                "routeId": "q008-route-west-r1",
+                "evidence": {
+                  "kind": "safe",
+                  "evidenceIds": [
+                    "q008-west-new-hs"
+                  ],
+                  "capturedAt": "2026-12-03T07:06:00.000Z",
+                  "leaf": "da1a5a7a5d1e73fe0e07f30b3823ec3a7f2778ce04631c61526b2e8ed30169a1",
+                  "anchor": "22272374c693a83bc929fc1d33f9329fec079d96c112e75d290b79462bab0124",
+                  "usableUntil": "2026-12-03T10:06:00.000Z",
+                  "reasons": null
+                }
+              }
+            ],
+            "ready": false,
+            "kind": "not_approved",
+            "missingEndpoints": [
+              {
+                "endpoint": "ep-shared-01",
+                "status": "not_approved",
+                "reasons": [
+                  "endpoint_not_approved",
+                  "anchor_not_allowed"
+                ]
+              }
+            ],
+            "evidenceAttribution": {
+              "attributed": 2,
+              "unattributed": 0
+            }
+          }
+        ]
+      }
+    },
+    {
+      "n": 17,
+      "phase": "原 readiness 单结果对照",
+      "minute": 8,
+      "at": "2026-12-03T07:08:00.000Z",
+      "command": "readiness",
+      "request": {
+        "scope": {
+          "site": "market-west",
+          "service": "appointments",
+          "profile": "current"
+        }
+      },
+      "response": {
+        "scope": {
+          "site": "market-west",
+          "service": "appointments",
+          "profile": "current"
+        },
+        "policy": "q008-policy-20261203",
+        "at": "2026-12-03T07:08:00.000Z",
+        "knownAt": "2026-12-03T07:08:00.000Z",
+        "capturedAt": "2026-12-03T07:06:00.000Z",
+        "evidenceIds": [
+          "q008-west-new-hs"
+        ],
+        "kind": "safe",
+        "usableFrom": "2026-12-03T07:06:00.000Z",
+        "usableUntil": "2026-12-03T10:06:00.000Z",
+        "limitedBy": "evidence_expiry",
+        "remainingMs": 10680000,
+        "terminalEarliest": "2026-12-03T07:07:58.000Z",
+        "terminalLatest": "2026-12-03T07:08:02.000Z",
+        "leaf": "da1a5a7a5d1e73fe0e07f30b3823ec3a7f2778ce04631c61526b2e8ed30169a1",
+        "anchor": "22272374c693a83bc929fc1d33f9329fec079d96c112e75d290b79462bab0124",
+        "chain": [
+          "da1a5a7a5d1e73fe0e07f30b3823ec3a7f2778ce04631c61526b2e8ed30169a1",
+          "0b9b6912a77833769e781b04b0a6f3e94caa7d3d5966df0656d618de138e59e4"
+        ],
+        "endpointCoverage": {
+          "scope": {
+            "site": "market-west",
+            "service": "appointments",
+            "profile": "current"
+          },
+          "policy": "q008-policy-20261203",
+          "reference": "2026-12-03T07:08:00.000Z",
+          "knownAt": "2026-12-03T07:08:00.000Z",
+          "routing": {
+            "source": "routing",
+            "id": "q008-route-west-r1",
+            "effectiveAt": "2026-12-03T07:02:00.000Z"
+          },
+          "endpoints": [
+            {
+              "endpoint": "ep-shared-01",
+              "registered": true,
+              "state": "active",
+              "approved": false,
+              "basis": "grandfathered:2026-01 旧核准（legacy-access 旧配置），西场站现行 current 组不再获准",
+              "hostname": "slots.west.example",
+              "address": "203.0.113.10:8443",
+              "label": "西场站旧接入点：旧根配置的共享网关（与北场站同一接入点标识）",
+              "profiles": [
+                "current"
+              ],
+              "covered": false,
+              "status": "not_approved",
+              "reasons": [
+                "endpoint_not_approved",
+                "anchor_not_allowed"
+              ],
+              "routeSource": "routing",
+              "routeId": "q008-route-west-r1",
+              "evidence": {
+                "kind": "blocked",
+                "evidenceIds": [
+                  "q008-west-old-hs"
+                ],
+                "capturedAt": "2026-12-03T07:04:00.000Z",
+                "leaf": "e8b8714d9d05b75fb0c44310ecd41b3572079c3ec03721617f6e9a6a7ab93ed5",
+                "anchor": "a9f617fe51139514fa5574096f63c54eaefdca6ff3f1e158a36343949e06b045",
+                "usableUntil": null,
+                "reasons": [
+                  "anchor_not_allowed"
+                ]
+              }
+            },
+            {
+              "endpoint": "ep-west-new",
+              "registered": true,
+              "state": "active",
+              "approved": true,
+              "basis": "q008-rollout-approval-2026-12-03",
+              "hostname": "slots.west.example",
+              "address": "203.0.113.20:8443",
+              "label": "西场站新接入点：现行根与现代套件",
+              "profiles": [
+                "current"
+              ],
+              "covered": true,
+              "status": "safe",
+              "reasons": [],
+              "routeSource": "routing",
+              "routeId": "q008-route-west-r1",
+              "evidence": {
+                "kind": "safe",
+                "evidenceIds": [
+                  "q008-west-new-hs"
+                ],
+                "capturedAt": "2026-12-03T07:06:00.000Z",
+                "leaf": "da1a5a7a5d1e73fe0e07f30b3823ec3a7f2778ce04631c61526b2e8ed30169a1",
+                "anchor": "22272374c693a83bc929fc1d33f9329fec079d96c112e75d290b79462bab0124",
+                "usableUntil": "2026-12-03T10:06:00.000Z",
+                "reasons": null
+              }
+            }
+          ],
+          "ready": false,
+          "kind": "not_approved",
+          "missingEndpoints": [
+            {
+              "endpoint": "ep-shared-01",
+              "status": "not_approved",
+              "reasons": [
+                "endpoint_not_approved",
+                "anchor_not_allowed"
+              ]
+            }
+          ],
+          "evidenceAttribution": {
+            "attributed": 2,
+            "unattributed": 0
+          }
+        }
+      }
+    },
+    {
+      "n": 18,
+      "phase": "登记北站共享点握手",
+      "minute": 9,
+      "at": "2026-12-03T07:09:00.000Z",
+      "command": "ingest",
+      "request": {
+        "body": {
+          "id": "q008-north-shared-hs",
+          "observer": "desk-north",
+          "scope": {
+            "site": "market-north",
+            "service": "appointments",
+            "profile": "legacy-access"
+          },
+          "capturedAt": "2026-12-03T07:09:00.000Z",
+          "sni": "slots.north.example",
+          "endpoint": "ep-shared-01",
+          "clock": {
+            "offsetLowSeconds": -2,
+            "offsetHighSeconds": 2,
+            "driftPpm": 0
+          },
+          "reply": {
+            "kind": "handshake",
+            "anchor": "a9f617fe51139514fa5574096f63c54eaefdca6ff3f1e158a36343949e06b045",
+            "pathVerified": true,
+            "tlsVersion": "TLSv1.2",
+            "cipher": "aes-128-gcm",
+            "chain": [
+              {
+                "id": "4a0841b37263130ec6163995b8e41e91ef99ca83ec3dd1ab32a15fde8346f3b5",
+                "issuer": "fcaae65cd4871da39ed84080eb49a111b4360f0f7226de9d30aaff239be64ff6",
+                "notBefore": "2026-12-03T05:00:00.000Z",
+                "notAfter": "2026-12-03T12:00:00.000Z",
+                "signature": "rsa-sha256",
+                "usage": "server",
+                "names": [
+                  "slots.north.example"
+                ]
+              },
+              {
+                "id": "fcaae65cd4871da39ed84080eb49a111b4360f0f7226de9d30aaff239be64ff6",
+                "issuer": "a9f617fe51139514fa5574096f63c54eaefdca6ff3f1e158a36343949e06b045",
+                "notBefore": "2026-12-03T05:00:00.000Z",
+                "notAfter": "2026-12-03T12:00:00.000Z",
+                "signature": "rsa-sha256",
+                "usage": "ca",
+                "names": []
+              }
+            ]
+          }
+        },
+        "signature": "5JsxRuISXz7xN2b7XsWwyPA4T6wTpbdetTP6ATw-IRSCrbT2DfqvboRIdGj2QCjnFu--s4OlCwVU5NHZAbr8Ag"
+      },
+      "response": {
+        "duplicate": false,
+        "sequence": 14,
+        "id": "q008-north-shared-hs",
+        "observer": "desk-north",
+        "scope": {
+          "site": "market-north",
+          "service": "appointments",
+          "profile": "legacy-access"
+        },
+        "capturedAt": "2026-12-03T07:09:00.000Z",
+        "digest": "affc87d8e7fe161a1ce8b9b696f052aebe35d3ab55df8e6c5f8b2d86a263e214",
+        "endpoint": "ep-shared-01",
+        "policy": "q008-policy-20261203",
+        "recordedAt": "2026-12-03T07:09:00.000Z",
+        "verdict": {
+          "kind": "safe",
+          "usableFrom": "2026-12-03T07:09:00.000Z",
+          "usableUntil": "2026-12-03T10:09:00.000Z",
+          "limitedBy": "evidence_expiry",
+          "remainingMs": 10800000,
+          "terminalEarliest": "2026-12-03T07:08:58.000Z",
+          "terminalLatest": "2026-12-03T07:09:02.000Z",
+          "leaf": "4a0841b37263130ec6163995b8e41e91ef99ca83ec3dd1ab32a15fde8346f3b5",
+          "anchor": "a9f617fe51139514fa5574096f63c54eaefdca6ff3f1e158a36343949e06b045",
+          "chain": [
+            "4a0841b37263130ec6163995b8e41e91ef99ca83ec3dd1ab32a15fde8346f3b5",
+            "fcaae65cd4871da39ed84080eb49a111b4360f0f7226de9d30aaff239be64ff6"
+          ]
+        }
+      }
+    },
+    {
+      "n": 19,
+      "phase": "登记南站旧点握手",
+      "minute": 9,
+      "at": "2026-12-03T07:09:00.000Z",
+      "command": "ingest",
+      "request": {
+        "body": {
+          "id": "q008-south-old-hs",
+          "observer": "desk-south",
+          "scope": {
+            "site": "market-south",
+            "service": "appointments",
+            "profile": "current"
+          },
+          "capturedAt": "2026-12-03T07:09:00.000Z",
+          "sni": "slots.south.example",
+          "endpoint": "ep-south-old",
+          "clock": {
+            "offsetLowSeconds": -2,
+            "offsetHighSeconds": 2,
+            "driftPpm": 0
+          },
+          "reply": {
+            "kind": "handshake",
+            "anchor": "22272374c693a83bc929fc1d33f9329fec079d96c112e75d290b79462bab0124",
+            "pathVerified": true,
+            "tlsVersion": "TLSv1.3",
+            "cipher": "aes-128-gcm",
+            "chain": [
+              {
+                "id": "6254143999d803861e4cf2c29bf67d834cba113838f59fe9dbe5b32acb2a6438",
+                "issuer": "3fe878b7ff7f8dd3dc7c6aaf3ccf69f8c43baa521efdc3665b51dc86b2ebe461",
+                "notBefore": "2026-12-03T05:00:00.000Z",
+                "notAfter": "2026-12-03T12:00:00.000Z",
+                "signature": "ecdsa-sha256",
+                "usage": "server",
+                "names": [
+                  "slots.south.example"
+                ]
+              },
+              {
+                "id": "3fe878b7ff7f8dd3dc7c6aaf3ccf69f8c43baa521efdc3665b51dc86b2ebe461",
+                "issuer": "22272374c693a83bc929fc1d33f9329fec079d96c112e75d290b79462bab0124",
+                "notBefore": "2026-12-03T05:00:00.000Z",
+                "notAfter": "2026-12-03T12:00:00.000Z",
+                "signature": "ecdsa-sha256",
+                "usage": "ca",
+                "names": []
+              }
+            ]
+          }
+        },
+        "signature": "OYymQioWdfcipZwqcsBo1MJNd-liAC_xP2grN2t6qHD-WYBY0LAjaNB03aYyf8yakKKTwY51FKKaWO4i25NrAg"
+      },
+      "response": {
+        "duplicate": false,
+        "sequence": 15,
+        "id": "q008-south-old-hs",
+        "observer": "desk-south",
+        "scope": {
+          "site": "market-south",
+          "service": "appointments",
+          "profile": "current"
+        },
+        "capturedAt": "2026-12-03T07:09:00.000Z",
+        "digest": "caac00ddd88c226ea496540fa80f2731adadc639610c8f7d64cd1859a6295377",
+        "endpoint": "ep-south-old",
+        "policy": "q008-policy-20261203",
+        "recordedAt": "2026-12-03T07:09:00.000Z",
+        "verdict": {
+          "kind": "safe",
+          "usableFrom": "2026-12-03T07:09:00.000Z",
+          "usableUntil": "2026-12-03T10:09:00.000Z",
+          "limitedBy": "evidence_expiry",
+          "remainingMs": 10800000,
+          "terminalEarliest": "2026-12-03T07:08:58.000Z",
+          "terminalLatest": "2026-12-03T07:09:02.000Z",
+          "leaf": "6254143999d803861e4cf2c29bf67d834cba113838f59fe9dbe5b32acb2a6438",
+          "anchor": "22272374c693a83bc929fc1d33f9329fec079d96c112e75d290b79462bab0124",
+          "chain": [
+            "6254143999d803861e4cf2c29bf67d834cba113838f59fe9dbe5b32acb2a6438",
+            "3fe878b7ff7f8dd3dc7c6aaf3ccf69f8c43baa521efdc3665b51dc86b2ebe461"
+          ]
+        }
+      }
+    },
+    {
+      "n": 20,
+      "phase": "查询南站证据缺口",
+      "minute": 10,
+      "at": "2026-12-03T07:10:00.000Z",
+      "command": "endpoint-coverage",
+      "request": {
+        "site": "market-south"
+      },
+      "response": {
+        "site": "market-south",
+        "reference": "2026-12-03T07:10:00.000Z",
+        "knownAt": "2026-12-03T07:10:00.000Z",
+        "policy": "q008-policy-20261203",
+        "scopes": [
+          {
+            "scope": {
+              "site": "market-south",
+              "service": "appointments",
+              "profile": "current"
+            },
+            "policy": "q008-policy-20261203",
+            "reference": "2026-12-03T07:10:00.000Z",
+            "knownAt": "2026-12-03T07:10:00.000Z",
+            "routing": {
+              "source": "routing",
+              "id": "q008-route-south-r1",
+              "effectiveAt": "2026-12-03T07:03:00.000Z"
+            },
+            "endpoints": [
+              {
+                "endpoint": "ep-south-old",
+                "registered": true,
+                "state": "active",
+                "approved": true,
+                "basis": "south-approval-2026-10",
+                "hostname": "slots.south.example",
+                "address": "203.0.113.31:8443",
+                "label": "南场站既有接入点",
+                "profiles": [
+                  "current"
+                ],
+                "covered": true,
+                "status": "safe",
+                "reasons": [],
+                "routeSource": "routing",
+                "routeId": "q008-route-south-r1",
+                "evidence": {
+                  "kind": "safe",
+                  "evidenceIds": [
+                    "q008-south-old-hs"
+                  ],
+                  "capturedAt": "2026-12-03T07:09:00.000Z",
+                  "leaf": "6254143999d803861e4cf2c29bf67d834cba113838f59fe9dbe5b32acb2a6438",
+                  "anchor": "22272374c693a83bc929fc1d33f9329fec079d96c112e75d290b79462bab0124",
+                  "usableUntil": "2026-12-03T10:09:00.000Z",
+                  "reasons": null
+                }
+              },
+              {
+                "endpoint": "ep-south-new",
+                "registered": true,
+                "state": "active",
+                "approved": true,
+                "basis": "south-approval-2026-12",
+                "hostname": "slots.south.example",
+                "address": "203.0.113.32:8443",
+                "label": "南场站新接入点（已登记并进入分派，尚未取得握手观察）",
+                "profiles": [
+                  "current"
+                ],
+                "covered": false,
+                "status": "missing_evidence",
+                "reasons": [
+                  "no_endpoint_evidence"
+                ],
+                "routeSource": "routing",
+                "routeId": "q008-route-south-r1",
+                "evidence": null
+              }
+            ],
+            "ready": false,
+            "kind": "missing_evidence",
+            "missingEndpoints": [
+              {
+                "endpoint": "ep-south-new",
+                "status": "missing_evidence",
+                "reasons": [
+                  "no_endpoint_evidence"
+                ]
+              }
+            ],
+            "evidenceAttribution": {
+              "attributed": 1,
+              "unattributed": 0
+            }
+          }
+        ]
+      }
+    },
+    {
+      "n": 21,
+      "phase": "查询北站共享点覆盖",
+      "minute": 10,
+      "at": "2026-12-03T07:10:00.000Z",
+      "command": "endpoint-coverage",
+      "request": {
+        "site": "market-north"
+      },
+      "response": {
+        "site": "market-north",
+        "reference": "2026-12-03T07:10:00.000Z",
+        "knownAt": "2026-12-03T07:10:00.000Z",
+        "policy": "q008-policy-20261203",
+        "scopes": [
+          {
+            "scope": {
+              "site": "market-north",
+              "service": "appointments",
+              "profile": "legacy-access"
+            },
+            "policy": "q008-policy-20261203",
+            "reference": "2026-12-03T07:10:00.000Z",
+            "knownAt": "2026-12-03T07:10:00.000Z",
+            "routing": {
+              "source": "routing",
+              "id": "q008-route-north-r1",
+              "effectiveAt": "2026-12-03T07:02:00.000Z"
+            },
+            "endpoints": [
+              {
+                "endpoint": "ep-shared-01",
+                "registered": true,
+                "state": "active",
+                "approved": true,
+                "basis": "north-legacy-approval-2026-11",
+                "hostname": "slots.north.example",
+                "address": "203.0.113.10:8443",
+                "label": "北场站仍在送流的同一共享接入点（本站 legacy-access 组仍获准）",
+                "profiles": [
+                  "legacy-access"
+                ],
+                "covered": true,
+                "status": "safe",
+                "reasons": [],
+                "routeSource": "routing",
+                "routeId": "q008-route-north-r1",
+                "evidence": {
+                  "kind": "safe",
+                  "evidenceIds": [
+                    "q008-north-shared-hs"
+                  ],
+                  "capturedAt": "2026-12-03T07:09:00.000Z",
+                  "leaf": "4a0841b37263130ec6163995b8e41e91ef99ca83ec3dd1ab32a15fde8346f3b5",
+                  "anchor": "a9f617fe51139514fa5574096f63c54eaefdca6ff3f1e158a36343949e06b045",
+                  "usableUntil": "2026-12-03T10:09:00.000Z",
+                  "reasons": null
+                }
+              }
+            ],
+            "ready": true,
+            "kind": "ready",
+            "missingEndpoints": [],
+            "evidenceAttribution": {
+              "attributed": 1,
+              "unattributed": 0
+            }
+          }
+        ]
+      }
+    },
+    {
+      "n": 22,
+      "phase": "发布 west 割接路由（旧点停止送流）",
+      "minute": 11,
+      "at": "2026-12-03T07:11:00.000Z",
+      "command": "routing-register",
+      "request": {
+        "id": "q008-route-west-r2",
+        "operator": "dispatch-ops",
+        "effectiveAt": "2026-12-03T07:11:00.000Z",
+        "site": "market-west",
+        "service": "appointments",
+        "assignments": [
+          {
+            "profile": "current",
+            "endpoints": [
+              "ep-west-new"
+            ]
+          }
+        ],
+        "note": "西场站割接分派：从分派表移除旧共享点 ep-shared-01，停止向其送流"
+      },
+      "response": {
+        "sequence": 16,
+        "id": "q008-route-west-r2",
+        "site": "market-west",
+        "service": "appointments",
+        "effectiveAt": "2026-12-03T07:11:00.000Z",
+        "assignments": [
+          {
+            "profile": "current",
+            "endpoints": [
+              "ep-west-new"
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "n": 23,
+      "phase": "停用西场站旧接入点",
+      "minute": 12,
+      "at": "2026-12-03T07:12:00.000Z",
+      "command": "endpoint-stop",
+      "request": {
+        "id": "ep-shared-01",
+        "operator": "ops-west",
+        "site": "market-west",
+        "service": "appointments"
+      },
+      "response": {
+        "sequence": 17,
+        "key": "market-west/appointments/ep-shared-01",
+        "id": "ep-shared-01",
+        "site": "market-west",
+        "service": "appointments",
+        "state": "stopped",
+        "trafficStopped": true,
+        "route": "q008-route-west-r2",
+        "crossSite": [
+          {
+            "site": "market-north",
+            "service": "appointments",
+            "key": "market-north/appointments/ep-shared-01",
+            "state": "active",
+            "approved": true
+          }
+        ]
+      }
+    },
+    {
+      "n": 24,
+      "phase": "重复停用被拒（负向）",
+      "minute": 12,
+      "at": "2026-12-03T07:12:00.000Z",
+      "command": "endpoint-stop",
+      "request": {
+        "id": "ep-shared-01",
+        "operator": "ops-west",
+        "site": "market-west",
+        "service": "appointments"
+      },
+      "stderr": "{\"error\":\"invalid_endpoint_state\",\"message\":\"只有正在送流（active）的接入点可以停用\"}",
+      "error": {
+        "error": "invalid_endpoint_state",
+        "message": "只有正在送流（active）的接入点可以停用"
+      }
+    },
+    {
+      "n": 25,
+      "phase": "查询同一接入点的跨站登记",
+      "minute": 13,
+      "at": "2026-12-03T07:13:00.000Z",
+      "command": "endpoint-list",
+      "request": {
+        "endpoint": "ep-shared-01"
+      },
+      "response": {
+        "reference": "2026-12-03T07:13:00.000Z",
+        "knownAt": "2026-12-03T07:13:00.000Z",
+        "registrations": [
+          {
+            "key": "market-north/appointments/ep-shared-01",
+            "id": "ep-shared-01",
+            "site": "market-north",
+            "service": "appointments",
+            "hostname": "slots.north.example",
+            "address": "203.0.113.10:8443",
+            "label": "北场站仍在送流的同一共享接入点（本站 legacy-access 组仍获准）",
+            "basis": "north-legacy-approval-2026-11",
+            "profiles": [
+              "legacy-access"
+            ],
+            "state": "active",
+            "approved": true,
+            "registeredAt": "2026-12-03T07:01:00.000Z",
+            "stateUpdatedAt": "2026-12-03T07:01:00.000Z",
+            "currentRoute": "q008-route-north-r1",
+            "dispatchedProfiles": [
+              "legacy-access"
+            ]
+          },
+          {
+            "key": "market-west/appointments/ep-shared-01",
+            "id": "ep-shared-01",
+            "site": "market-west",
+            "service": "appointments",
+            "hostname": "slots.west.example",
+            "address": "203.0.113.10:8443",
+            "label": "西场站旧接入点：旧根配置的共享网关（与北场站同一接入点标识）",
+            "basis": "grandfathered:2026-01 旧核准（legacy-access 旧配置），西场站现行 current 组不再获准",
+            "profiles": [
+              "current"
+            ],
+            "state": "stopped",
+            "approved": false,
+            "registeredAt": "2026-12-03T07:01:00.000Z",
+            "stateUpdatedAt": "2026-12-03T07:12:00.000Z",
+            "currentRoute": "q008-route-west-r2",
+            "dispatchedProfiles": []
+          }
+        ],
+        "shared": [
+          {
+            "id": "ep-shared-01",
+            "associations": [
+              {
+                "site": "market-north",
+                "service": "appointments",
+                "key": "market-north/appointments/ep-shared-01",
+                "state": "active",
+                "approved": true
+              },
+              {
+                "site": "market-west",
+                "service": "appointments",
+                "key": "market-west/appointments/ep-shared-01",
+                "state": "stopped",
+                "approved": false
+              }
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "n": 26,
+      "phase": "停用后 west 覆盖复查",
+      "minute": 13,
+      "at": "2026-12-03T07:13:00.000Z",
+      "command": "endpoint-coverage",
+      "request": {
+        "site": "market-west",
+        "service": "appointments",
+        "profile": "current"
+      },
+      "response": {
+        "site": "market-west",
+        "reference": "2026-12-03T07:13:00.000Z",
+        "knownAt": "2026-12-03T07:13:00.000Z",
+        "policy": "q008-policy-20261203",
+        "scopes": [
+          {
+            "scope": {
+              "site": "market-west",
+              "service": "appointments",
+              "profile": "current"
+            },
+            "policy": "q008-policy-20261203",
+            "reference": "2026-12-03T07:13:00.000Z",
+            "knownAt": "2026-12-03T07:13:00.000Z",
+            "routing": {
+              "source": "routing",
+              "id": "q008-route-west-r2",
+              "effectiveAt": "2026-12-03T07:11:00.000Z"
+            },
+            "endpoints": [
+              {
+                "endpoint": "ep-west-new",
+                "registered": true,
+                "state": "active",
+                "approved": true,
+                "basis": "q008-rollout-approval-2026-12-03",
+                "hostname": "slots.west.example",
+                "address": "203.0.113.20:8443",
+                "label": "西场站新接入点：现行根与现代套件",
+                "profiles": [
+                  "current"
+                ],
+                "covered": true,
+                "status": "safe",
+                "reasons": [],
+                "routeSource": "routing",
+                "routeId": "q008-route-west-r2",
+                "evidence": {
+                  "kind": "safe",
+                  "evidenceIds": [
+                    "q008-west-new-hs"
+                  ],
+                  "capturedAt": "2026-12-03T07:06:00.000Z",
+                  "leaf": "da1a5a7a5d1e73fe0e07f30b3823ec3a7f2778ce04631c61526b2e8ed30169a1",
+                  "anchor": "22272374c693a83bc929fc1d33f9329fec079d96c112e75d290b79462bab0124",
+                  "usableUntil": "2026-12-03T10:06:00.000Z",
+                  "reasons": null
+                }
+              }
+            ],
+            "ready": true,
+            "kind": "ready",
+            "missingEndpoints": [],
+            "evidenceAttribution": {
+              "attributed": 2,
+              "unattributed": 0
+            }
+          }
+        ]
+      }
+    },
+    {
+      "n": 27,
+      "phase": "核验旧证书用途（certificate-use）",
+      "minute": 14,
+      "at": "2026-12-03T07:14:00.000Z",
+      "command": "certificate-use",
+      "request": {
+        "certificate": "e8b8714d9d05b75fb0c44310ecd41b3572079c3ec03721617f6e9a6a7ab93ed5",
+        "site": "market-west",
+        "service": "appointments",
+        "profile": "current"
+      },
+      "response": {
+        "certificate": "e8b8714d9d05b75fb0c44310ecd41b3572079c3ec03721617f6e9a6a7ab93ed5",
+        "policy": "q008-policy-20261203",
+        "reference": "2026-12-03T07:14:00.000Z",
+        "knownAt": "2026-12-03T07:14:00.000Z",
+        "counts": {
+          "in_use": 0,
+          "seen_without_clearance": 0,
+          "unresolved": 0,
+          "other_path": 1
+        },
+        "groups": [
+          {
+            "scope": {
+              "site": "market-west",
+              "service": "appointments",
+              "profile": "current"
+            },
+            "status": "other_path",
+            "readiness": "safe",
+            "role": [],
+            "evidence": []
+          }
+        ]
+      }
+    },
+    {
+      "n": 28,
+      "phase": "核验旧接入点握手轨迹",
+      "minute": 14,
+      "at": "2026-12-03T07:14:00.000Z",
+      "command": "endpoint-evidence",
+      "request": {
+        "id": "ep-shared-01",
+        "site": "market-west",
+        "service": "appointments"
+      },
+      "response": {
+        "endpoint": "ep-shared-01",
+        "site": "market-west",
+        "service": "appointments",
+        "state": "stopped",
+        "approved": false,
+        "reference": "2026-12-03T07:14:00.000Z",
+        "knownAt": "2026-12-03T07:14:00.000Z",
+        "evidence": [
+          {
+            "sequence": 10,
+            "observation": "q008-west-old-hs",
+            "observer": "desk-west",
+            "profile": "current",
+            "capturedAt": "2026-12-03T07:04:00.000Z",
+            "recordedAt": "2026-12-03T07:04:00.000Z",
+            "policy": "q008-policy-20261203",
+            "verdict": {
+              "anchor": "a9f617fe51139514fa5574096f63c54eaefdca6ff3f1e158a36343949e06b045",
+              "chain": [
+                "e8b8714d9d05b75fb0c44310ecd41b3572079c3ec03721617f6e9a6a7ab93ed5",
+                "b1d699bdec66ec536269dc34dbc3a903705c78159eb0d0c9e975013ce1e53869"
+              ],
+              "kind": "blocked",
+              "leaf": "e8b8714d9d05b75fb0c44310ecd41b3572079c3ec03721617f6e9a6a7ab93ed5",
+              "reasons": [
+                "anchor_not_allowed"
+              ]
+            }
+          }
+        ]
+      }
+    },
+    {
+      "n": 29,
+      "phase": "北站同接入点轨迹仍为安全",
+      "minute": 14,
+      "at": "2026-12-03T07:14:00.000Z",
+      "command": "endpoint-evidence",
+      "request": {
+        "id": "ep-shared-01",
+        "site": "market-north",
+        "service": "appointments"
+      },
+      "response": {
+        "endpoint": "ep-shared-01",
+        "site": "market-north",
+        "service": "appointments",
+        "state": "active",
+        "approved": true,
+        "reference": "2026-12-03T07:14:00.000Z",
+        "knownAt": "2026-12-03T07:14:00.000Z",
+        "evidence": [
+          {
+            "sequence": 14,
+            "observation": "q008-north-shared-hs",
+            "observer": "desk-north",
+            "profile": "legacy-access",
+            "capturedAt": "2026-12-03T07:09:00.000Z",
+            "recordedAt": "2026-12-03T07:09:00.000Z",
+            "policy": "q008-policy-20261203",
+            "verdict": {
+              "anchor": "a9f617fe51139514fa5574096f63c54eaefdca6ff3f1e158a36343949e06b045",
+              "chain": [
+                "4a0841b37263130ec6163995b8e41e91ef99ca83ec3dd1ab32a15fde8346f3b5",
+                "fcaae65cd4871da39ed84080eb49a111b4360f0f7226de9d30aaff239be64ff6"
+              ],
+              "kind": "safe",
+              "leaf": "4a0841b37263130ec6163995b8e41e91ef99ca83ec3dd1ab32a15fde8346f3b5",
+              "limitedBy": "evidence_expiry",
+              "remainingMs": 10800000,
+              "terminalEarliest": "2026-12-03T07:08:58.000Z",
+              "terminalLatest": "2026-12-03T07:09:02.000Z",
+              "usableFrom": "2026-12-03T07:09:00.000Z",
+              "usableUntil": "2026-12-03T10:09:00.000Z"
+            }
+          }
+        ]
+      }
+    },
+    {
+      "n": 30,
+      "phase": "关闭处置事项",
+      "minute": 15,
+      "at": "2026-12-03T07:15:00.000Z",
+      "command": "finding-resolve",
+      "request": {
+        "id": "q008-finding-west-old",
+        "operator": "net-west",
+        "decision": "recovered",
+        "reason": "route-west-r2 已将旧点 ep-shared-01 移出分派并完成本站停用；新点 ep-west-new 名下有现行安全证据；旧叶证书仅见于 blocked 历史观察，不再是现行依据；同 id 点在 market-north 仍独立送流，未受本次变更影响。"
+      },
+      "response": {
+        "id": "q008-finding-west-old",
+        "sequence": 18,
+        "decision": "recovered",
+        "evidenceIds": [
+          "q008-west-new-hs"
+        ],
+        "policy": "q008-policy-20261203"
+      }
+    },
+    {
+      "n": 31,
+      "phase": "查询事项状态",
+      "minute": 15,
+      "at": "2026-12-03T07:15:00.000Z",
+      "command": "finding",
+      "request": {
+        "id": "q008-finding-west-old"
+      },
+      "response": {
+        "id": "q008-finding-west-old",
+        "status": "recovered",
+        "owner": "net-west",
+        "openedAt": "2026-12-03T07:05:00.000Z",
+        "snapshot": {
+          "anchor": "a9f617fe51139514fa5574096f63c54eaefdca6ff3f1e158a36343949e06b045",
+          "at": "2026-12-03T07:05:00.000Z",
+          "capturedAt": "2026-12-03T07:04:00.000Z",
+          "chain": [
+            "e8b8714d9d05b75fb0c44310ecd41b3572079c3ec03721617f6e9a6a7ab93ed5",
+            "b1d699bdec66ec536269dc34dbc3a903705c78159eb0d0c9e975013ce1e53869"
+          ],
+          "evidenceIds": [
+            "q008-west-old-hs"
+          ],
+          "kind": "blocked",
+          "knownAt": "2026-12-03T07:05:00.000Z",
+          "leaf": "e8b8714d9d05b75fb0c44310ecd41b3572079c3ec03721617f6e9a6a7ab93ed5",
+          "policy": "q008-policy-20261203",
+          "reasons": [
+            "anchor_not_allowed"
+          ],
+          "scope": {
+            "profile": "current",
+            "service": "appointments",
+            "site": "market-west"
+          }
+        },
+        "closure": {
+          "at": "2026-12-03T07:15:00.000Z",
+          "evidenceIds": [
+            "q008-west-new-hs"
+          ],
+          "findingSequence": 11,
+          "policy": "q008-policy-20261203",
+          "request": {
+            "decision": "recovered",
+            "id": "q008-finding-west-old",
+            "operator": "net-west",
+            "reason": "route-west-r2 已将旧点 ep-shared-01 移出分派并完成本站停用；新点 ep-west-new 名下有现行安全证据；旧叶证书仅见于 blocked 历史观察，不再是现行依据；同 id 点在 market-north 仍独立送流，未受本次变更影响。"
+          }
+        }
+      }
+    },
+    {
+      "n": 32,
+      "phase": "审计分页",
+      "minute": 16,
+      "at": "2026-12-03T07:16:00.000Z",
+      "command": "audit",
+      "request": {
+        "limit": 200
+      },
+      "response": {
+        "items": [
+          {
+            "sequence": 1,
+            "at": "2026-12-03T07:00:00.000Z",
+            "kind": "policy",
+            "subject": "register",
+            "digest": "edf4e6fc651a3ec6e293c3b0fca02f4833acebf618f711ce738a7643a35bd04d",
+            "previous": "0000000000000000000000000000000000000000000000000000000000000000",
+            "outcome": {
+              "policy": "q008-policy-20261203",
+              "effectiveAt": "2026-12-03T07:00:00.000Z"
+            }
+          },
+          {
+            "sequence": 2,
+            "at": "2026-12-03T07:01:00.000Z",
+            "kind": "endpoint",
+            "subject": "market-west/appointments/ep-shared-01",
+            "digest": "8d3d1262489e02103dd86f4ddc3d7eae32736d5b4101f244f3762bac18f5e72e",
+            "previous": "edf4e6fc651a3ec6e293c3b0fca02f4833acebf618f711ce738a7643a35bd04d",
+            "outcome": {
+              "endpoint": "ep-shared-01",
+              "site": "market-west",
+              "service": "appointments",
+              "state": "active",
+              "approved": false
+            }
+          },
+          {
+            "sequence": 3,
+            "at": "2026-12-03T07:01:00.000Z",
+            "kind": "endpoint",
+            "subject": "market-west/appointments/ep-west-new",
+            "digest": "44839f7be8c4e333470c047ff2ec7a4d702072a0d2faaf8db2bb029a788c57fd",
+            "previous": "8d3d1262489e02103dd86f4ddc3d7eae32736d5b4101f244f3762bac18f5e72e",
+            "outcome": {
+              "endpoint": "ep-west-new",
+              "site": "market-west",
+              "service": "appointments",
+              "state": "planned",
+              "approved": true
+            }
+          },
+          {
+            "sequence": 4,
+            "at": "2026-12-03T07:01:00.000Z",
+            "kind": "endpoint",
+            "subject": "market-north/appointments/ep-shared-01",
+            "digest": "cf91e490a1bebbb8faf93ac2258d266adb47638febf4ab7e3ce701bc3c6b7b3b",
+            "previous": "44839f7be8c4e333470c047ff2ec7a4d702072a0d2faaf8db2bb029a788c57fd",
+            "outcome": {
+              "endpoint": "ep-shared-01",
+              "site": "market-north",
+              "service": "appointments",
+              "state": "active",
+              "approved": true
+            }
+          },
+          {
+            "sequence": 5,
+            "at": "2026-12-03T07:01:00.000Z",
+            "kind": "endpoint",
+            "subject": "market-south/appointments/ep-south-old",
+            "digest": "b6d33d69f1c85877c4a1341950699c9a3d602dbed0ef5fc725da65fd84bd8aec",
+            "previous": "cf91e490a1bebbb8faf93ac2258d266adb47638febf4ab7e3ce701bc3c6b7b3b",
+            "outcome": {
+              "endpoint": "ep-south-old",
+              "site": "market-south",
+              "service": "appointments",
+              "state": "active",
+              "approved": true
+            }
+          },
+          {
+            "sequence": 6,
+            "at": "2026-12-03T07:01:00.000Z",
+            "kind": "endpoint",
+            "subject": "market-south/appointments/ep-south-new",
+            "digest": "f682042482594af720d4de24c4684f5491a7a499c8fc942bb1faec1d50b37a3e",
+            "previous": "b6d33d69f1c85877c4a1341950699c9a3d602dbed0ef5fc725da65fd84bd8aec",
+            "outcome": {
+              "endpoint": "ep-south-new",
+              "site": "market-south",
+              "service": "appointments",
+              "state": "active",
+              "approved": true
+            }
+          },
+          {
+            "sequence": 7,
+            "at": "2026-12-03T07:02:00.000Z",
+            "kind": "route",
+            "subject": "market-west/appointments",
+            "digest": "294d097cd278c6ca84e7be403ee52d40f001334a94354aa42d25dd88805a514c",
+            "previous": "f682042482594af720d4de24c4684f5491a7a499c8fc942bb1faec1d50b37a3e",
+            "outcome": {
+              "route": "q008-route-west-r1",
+              "effectiveAt": "2026-12-03T07:02:00.000Z",
+              "site": "market-west",
+              "service": "appointments",
+              "assignments": [
+                {
+                  "endpoints": [
+                    "ep-shared-01",
+                    "ep-west-new"
+                  ],
+                  "profile": "current"
+                }
+              ]
+            }
+          },
+          {
+            "sequence": 8,
+            "at": "2026-12-03T07:02:00.000Z",
+            "kind": "route",
+            "subject": "market-north/appointments",
+            "digest": "68bc59a8730741a29249fe330770d3567c48ba7ff7a278a0e79f6dafa54bd953",
+            "previous": "294d097cd278c6ca84e7be403ee52d40f001334a94354aa42d25dd88805a514c",
+            "outcome": {
+              "route": "q008-route-north-r1",
+              "effectiveAt": "2026-12-03T07:02:00.000Z",
+              "site": "market-north",
+              "service": "appointments",
+              "assignments": [
+                {
+                  "endpoints": [
+                    "ep-shared-01"
+                  ],
+                  "profile": "legacy-access"
+                }
+              ]
+            }
+          },
+          {
+            "sequence": 9,
+            "at": "2026-12-03T07:03:00.000Z",
+            "kind": "route",
+            "subject": "market-south/appointments",
+            "digest": "49bb7ae63f0621329e11e66bb18f99b1b685ea0a42808aad146cea2d7e27cebf",
+            "previous": "68bc59a8730741a29249fe330770d3567c48ba7ff7a278a0e79f6dafa54bd953",
+            "outcome": {
+              "route": "q008-route-south-r1",
+              "effectiveAt": "2026-12-03T07:03:00.000Z",
+              "site": "market-south",
+              "service": "appointments",
+              "assignments": [
+                {
+                  "endpoints": [
+                    "ep-south-old",
+                    "ep-south-new"
+                  ],
+                  "profile": "current"
+                }
+              ]
+            }
+          },
+          {
+            "sequence": 10,
+            "at": "2026-12-03T07:04:00.000Z",
+            "kind": "observation",
+            "subject": "market-west/appointments/current",
+            "digest": "f26adab101af0b9f2b4beb72709ff0705b1e19e445bd1273e11ea5cf4a74cbe6",
+            "previous": "49bb7ae63f0621329e11e66bb18f99b1b685ea0a42808aad146cea2d7e27cebf",
+            "outcome": {
+              "capturedAt": "2026-12-03T07:04:00.000Z",
+              "digest": "834a187dfba11a9f820147fa3d616106ef8cbec4612306e3e0283b6fb9498f8f",
+              "endpoint": "ep-shared-01",
+              "id": "q008-west-old-hs",
+              "observer": "desk-west",
+              "policy": "q008-policy-20261203",
+              "recordedAt": "2026-12-03T07:04:00.000Z",
+              "scope": {
+                "profile": "current",
+                "service": "appointments",
+                "site": "market-west"
+              },
+              "verdict": {
+                "anchor": "a9f617fe51139514fa5574096f63c54eaefdca6ff3f1e158a36343949e06b045",
+                "chain": [
+                  "e8b8714d9d05b75fb0c44310ecd41b3572079c3ec03721617f6e9a6a7ab93ed5",
+                  "b1d699bdec66ec536269dc34dbc3a903705c78159eb0d0c9e975013ce1e53869"
+                ],
+                "kind": "blocked",
+                "leaf": "e8b8714d9d05b75fb0c44310ecd41b3572079c3ec03721617f6e9a6a7ab93ed5",
+                "reasons": [
+                  "anchor_not_allowed"
+                ]
+              }
+            }
+          },
+          {
+            "sequence": 11,
+            "at": "2026-12-03T07:05:00.000Z",
+            "kind": "finding",
+            "subject": "q008-finding-west-old",
+            "digest": "e1ca53a3a99ae47ac4815b949947c58ca97b91371ff5a68f36c9f8933932a9c5",
+            "previous": "f26adab101af0b9f2b4beb72709ff0705b1e19e445bd1273e11ea5cf4a74cbe6",
+            "outcome": {
+              "snapshot": {
+                "anchor": "a9f617fe51139514fa5574096f63c54eaefdca6ff3f1e158a36343949e06b045",
+                "at": "2026-12-03T07:05:00.000Z",
+                "capturedAt": "2026-12-03T07:04:00.000Z",
+                "chain": [
+                  "e8b8714d9d05b75fb0c44310ecd41b3572079c3ec03721617f6e9a6a7ab93ed5",
+                  "b1d699bdec66ec536269dc34dbc3a903705c78159eb0d0c9e975013ce1e53869"
+                ],
+                "evidenceIds": [
+                  "q008-west-old-hs"
+                ],
+                "kind": "blocked",
+                "knownAt": "2026-12-03T07:05:00.000Z",
+                "leaf": "e8b8714d9d05b75fb0c44310ecd41b3572079c3ec03721617f6e9a6a7ab93ed5",
+                "policy": "q008-policy-20261203",
+                "reasons": [
+                  "anchor_not_allowed"
+                ],
+                "scope": {
+                  "profile": "current",
+                  "service": "appointments",
+                  "site": "market-west"
+                }
+              }
+            }
+          },
+          {
+            "sequence": 12,
+            "at": "2026-12-03T07:06:00.000Z",
+            "kind": "observation",
+            "subject": "market-west/appointments/current",
+            "digest": "870c97b87bba71ebf5af9141dc619e2c960ebbe6e426df93bf926736784d57a3",
+            "previous": "e1ca53a3a99ae47ac4815b949947c58ca97b91371ff5a68f36c9f8933932a9c5",
+            "outcome": {
+              "capturedAt": "2026-12-03T07:06:00.000Z",
+              "digest": "592041e44d4af69e4523732dcc87a1cc2dab7a57c794bd0de88d2020d8949b01",
+              "endpoint": "ep-west-new",
+              "id": "q008-west-new-hs",
+              "observer": "desk-west",
+              "policy": "q008-policy-20261203",
+              "recordedAt": "2026-12-03T07:06:00.000Z",
+              "scope": {
+                "profile": "current",
+                "service": "appointments",
+                "site": "market-west"
+              },
+              "verdict": {
+                "anchor": "22272374c693a83bc929fc1d33f9329fec079d96c112e75d290b79462bab0124",
+                "chain": [
+                  "da1a5a7a5d1e73fe0e07f30b3823ec3a7f2778ce04631c61526b2e8ed30169a1",
+                  "0b9b6912a77833769e781b04b0a6f3e94caa7d3d5966df0656d618de138e59e4"
+                ],
+                "kind": "safe",
+                "leaf": "da1a5a7a5d1e73fe0e07f30b3823ec3a7f2778ce04631c61526b2e8ed30169a1",
+                "limitedBy": "evidence_expiry",
+                "remainingMs": 10800000,
+                "terminalEarliest": "2026-12-03T07:05:58.000Z",
+                "terminalLatest": "2026-12-03T07:06:02.000Z",
+                "usableFrom": "2026-12-03T07:06:00.000Z",
+                "usableUntil": "2026-12-03T10:06:00.000Z"
+              }
+            }
+          },
+          {
+            "sequence": 13,
+            "at": "2026-12-03T07:07:00.000Z",
+            "kind": "endpoint-state",
+            "subject": "market-west/appointments/ep-west-new",
+            "digest": "e7b752020e229d078ef49a94bcb93151817fd8d21629d78ad59d2649e42fcc94",
+            "previous": "870c97b87bba71ebf5af9141dc619e2c960ebbe6e426df93bf926736784d57a3",
+            "outcome": {
+              "endpoint": "ep-west-new",
+              "site": "market-west",
+              "service": "appointments",
+              "action": "activate",
+              "from": "planned",
+              "to": "active",
+              "crossSite": []
+            }
+          },
+          {
+            "sequence": 14,
+            "at": "2026-12-03T07:09:00.000Z",
+            "kind": "observation",
+            "subject": "market-north/appointments/legacy-access",
+            "digest": "9cba9de0fe76d0f51ddbd688512c66749427ead76d80aff1fd78f88f4e6124b1",
+            "previous": "e7b752020e229d078ef49a94bcb93151817fd8d21629d78ad59d2649e42fcc94",
+            "outcome": {
+              "capturedAt": "2026-12-03T07:09:00.000Z",
+              "digest": "affc87d8e7fe161a1ce8b9b696f052aebe35d3ab55df8e6c5f8b2d86a263e214",
+              "endpoint": "ep-shared-01",
+              "id": "q008-north-shared-hs",
+              "observer": "desk-north",
+              "policy": "q008-policy-20261203",
+              "recordedAt": "2026-12-03T07:09:00.000Z",
+              "scope": {
+                "profile": "legacy-access",
+                "service": "appointments",
+                "site": "market-north"
+              },
+              "verdict": {
+                "anchor": "a9f617fe51139514fa5574096f63c54eaefdca6ff3f1e158a36343949e06b045",
+                "chain": [
+                  "4a0841b37263130ec6163995b8e41e91ef99ca83ec3dd1ab32a15fde8346f3b5",
+                  "fcaae65cd4871da39ed84080eb49a111b4360f0f7226de9d30aaff239be64ff6"
+                ],
+                "kind": "safe",
+                "leaf": "4a0841b37263130ec6163995b8e41e91ef99ca83ec3dd1ab32a15fde8346f3b5",
+                "limitedBy": "evidence_expiry",
+                "remainingMs": 10800000,
+                "terminalEarliest": "2026-12-03T07:08:58.000Z",
+                "terminalLatest": "2026-12-03T07:09:02.000Z",
+                "usableFrom": "2026-12-03T07:09:00.000Z",
+                "usableUntil": "2026-12-03T10:09:00.000Z"
+              }
+            }
+          },
+          {
+            "sequence": 15,
+            "at": "2026-12-03T07:09:00.000Z",
+            "kind": "observation",
+            "subject": "market-south/appointments/current",
+            "digest": "4140dc2f8fda9f2b8313ad92540493048c2ebda9e7d604f13ad8269a73fe54e5",
+            "previous": "9cba9de0fe76d0f51ddbd688512c66749427ead76d80aff1fd78f88f4e6124b1",
+            "outcome": {
+              "capturedAt": "2026-12-03T07:09:00.000Z",
+              "digest": "caac00ddd88c226ea496540fa80f2731adadc639610c8f7d64cd1859a6295377",
+              "endpoint": "ep-south-old",
+              "id": "q008-south-old-hs",
+              "observer": "desk-south",
+              "policy": "q008-policy-20261203",
+              "recordedAt": "2026-12-03T07:09:00.000Z",
+              "scope": {
+                "profile": "current",
+                "service": "appointments",
+                "site": "market-south"
+              },
+              "verdict": {
+                "anchor": "22272374c693a83bc929fc1d33f9329fec079d96c112e75d290b79462bab0124",
+                "chain": [
+                  "6254143999d803861e4cf2c29bf67d834cba113838f59fe9dbe5b32acb2a6438",
+                  "3fe878b7ff7f8dd3dc7c6aaf3ccf69f8c43baa521efdc3665b51dc86b2ebe461"
+                ],
+                "kind": "safe",
+                "leaf": "6254143999d803861e4cf2c29bf67d834cba113838f59fe9dbe5b32acb2a6438",
+                "limitedBy": "evidence_expiry",
+                "remainingMs": 10800000,
+                "terminalEarliest": "2026-12-03T07:08:58.000Z",
+                "terminalLatest": "2026-12-03T07:09:02.000Z",
+                "usableFrom": "2026-12-03T07:09:00.000Z",
+                "usableUntil": "2026-12-03T10:09:00.000Z"
+              }
+            }
+          },
+          {
+            "sequence": 16,
+            "at": "2026-12-03T07:11:00.000Z",
+            "kind": "route",
+            "subject": "market-west/appointments",
+            "digest": "72fc360cb1aecad370c1e5ec50e9ba3d2f585b4a3f8b7c467b45b4afb8946781",
+            "previous": "4140dc2f8fda9f2b8313ad92540493048c2ebda9e7d604f13ad8269a73fe54e5",
+            "outcome": {
+              "route": "q008-route-west-r2",
+              "effectiveAt": "2026-12-03T07:11:00.000Z",
+              "site": "market-west",
+              "service": "appointments",
+              "assignments": [
+                {
+                  "endpoints": [
+                    "ep-west-new"
+                  ],
+                  "profile": "current"
+                }
+              ]
+            }
+          },
+          {
+            "sequence": 17,
+            "at": "2026-12-03T07:12:00.000Z",
+            "kind": "endpoint-state",
+            "subject": "market-west/appointments/ep-shared-01",
+            "digest": "b06a30ec30032c3317a3fcc14c1d1d0120d0ba6f664d2dd03613c2e74fb22c59",
+            "previous": "72fc360cb1aecad370c1e5ec50e9ba3d2f585b4a3f8b7c467b45b4afb8946781",
+            "outcome": {
+              "endpoint": "ep-shared-01",
+              "site": "market-west",
+              "service": "appointments",
+              "action": "stop",
+              "from": "active",
+              "to": "stopped",
+              "crossSite": [
+                {
+                  "approved": true,
+                  "key": "market-north/appointments/ep-shared-01",
+                  "service": "appointments",
+                  "site": "market-north",
+                  "state": "active"
+                }
+              ]
+            }
+          },
+          {
+            "sequence": 18,
+            "at": "2026-12-03T07:15:00.000Z",
+            "kind": "finding-close",
+            "subject": "q008-finding-west-old",
+            "digest": "a468eb0f7034c8371ba9fbb8f363bdc159eceb0f9ecf926ba46f29eb3756c5e9",
+            "previous": "b06a30ec30032c3317a3fcc14c1d1d0120d0ba6f664d2dd03613c2e74fb22c59",
+            "outcome": {
+              "decision": "recovered",
+              "evidenceIds": [
+                "q008-west-new-hs"
+              ]
+            }
+          }
+        ],
+        "next": null,
+        "head": {
+          "sequence": 18,
+          "digest": "a468eb0f7034c8371ba9fbb8f363bdc159eceb0f9ecf926ba46f29eb3756c5e9"
+        }
+      }
+    },
+    {
+      "n": 33,
+      "phase": "完整性校验与重放",
+      "minute": 16,
+      "at": "2026-12-03T07:16:00.000Z",
+      "command": "verify",
+      "request": {},
+      "response": {
+        "sequence": 18,
+        "digest": "a468eb0f7034c8371ba9fbb8f363bdc159eceb0f9ecf926ba46f29eb3756c5e9"
+      }
+    }
+  ]
+}

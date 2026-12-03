@@ -1,0 +1,49 @@
+{
+  "body": {
+    "id": "q008-north-shared-hs",
+    "observer": "desk-north",
+    "scope": {
+      "site": "market-north",
+      "service": "appointments",
+      "profile": "legacy-access"
+    },
+    "capturedAt": "2026-12-03T07:09:00.000Z",
+    "sni": "slots.north.example",
+    "endpoint": "ep-shared-01",
+    "clock": {
+      "offsetLowSeconds": -2,
+      "offsetHighSeconds": 2,
+      "driftPpm": 0
+    },
+    "reply": {
+      "kind": "handshake",
+      "anchor": "a9f617fe51139514fa5574096f63c54eaefdca6ff3f1e158a36343949e06b045",
+      "pathVerified": true,
+      "tlsVersion": "TLSv1.2",
+      "cipher": "aes-128-gcm",
+      "chain": [
+        {
+          "id": "4a0841b37263130ec6163995b8e41e91ef99ca83ec3dd1ab32a15fde8346f3b5",
+          "issuer": "fcaae65cd4871da39ed84080eb49a111b4360f0f7226de9d30aaff239be64ff6",
+          "notBefore": "2026-12-03T05:00:00.000Z",
+          "notAfter": "2026-12-03T12:00:00.000Z",
+          "signature": "rsa-sha256",
+          "usage": "server",
+          "names": [
+            "slots.north.example"
+          ]
+        },
+        {
+          "id": "fcaae65cd4871da39ed84080eb49a111b4360f0f7226de9d30aaff239be64ff6",
+          "issuer": "a9f617fe51139514fa5574096f63c54eaefdca6ff3f1e158a36343949e06b045",
+          "notBefore": "2026-12-03T05:00:00.000Z",
+          "notAfter": "2026-12-03T12:00:00.000Z",
+          "signature": "rsa-sha256",
+          "usage": "ca",
+          "names": []
+        }
+      ]
+    }
+  },
+  "signature": "5JsxRuISXz7xN2b7XsWwyPA4T6wTpbdetTP6ATw-IRSCrbT2DfqvboRIdGj2QCjnFu--s4OlCwVU5NHZAbr8Ag"
+}

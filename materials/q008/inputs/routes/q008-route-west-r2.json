@@ -1,0 +1,16 @@
+{
+  "id": "q008-route-west-r2",
+  "operator": "dispatch-ops",
+  "effectiveAt": "2026-12-03T07:11:00.000Z",
+  "site": "market-west",
+  "service": "appointments",
+  "assignments": [
+    {
+      "profile": "current",
+      "endpoints": [
+        "ep-west-new"
+      ]
+    }
+  ],
+  "note": "西场站割接分派：从分派表移除旧共享点 ep-shared-01，停止向其送流"
+}

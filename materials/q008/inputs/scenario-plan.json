@@ -1,0 +1,23 @@
+{
+  "task": "pq-20261203-005-q008",
+  "baseTime": "2026-12-03T07:00:00.000Z",
+  "story": "同一主机名 slots.*.example 下旧/新两处接入点替换；终端按合成路由分派可能落到任一点；证据按 endpoint 归因。",
+  "timeline": [
+    "m0 initialize 三站三采集方与 current/legacy-access 两组政策",
+    "m1 登记 5 个场站接入点（旧共享点 west 未获准、新点 west-new 计划、同 id 北站在用、南站两点）",
+    "m2-m3 发布 west/north/south 路由分派说明",
+    "m4 登记旧点 ep-shared-01@west 的旧根握手（链合法但不满足 current 政策）",
+    "m5 登记 west 异常 finding",
+    "m6 登记新点 ep-west-new 的现行根握手",
+    "m7 凭新点证据启用 ep-west-new",
+    "m8 对比旧 readiness 单结果与 endpoint-coverage 逐点结论",
+    "m9 登记北站共享点与南站旧点握手；南站新点无观察",
+    "m10 查出 market-south 暂缺 ep-south-new 证据；北站共享点覆盖完整",
+    "m11 发布 west 路由 r2，移除旧点（停止送流指令）",
+    "m12 停用 ep-shared-01@west；同 id 北站登记保持 active",
+    "m13 跨站查询与 west 覆盖复查",
+    "m14 分别核验旧证书不再是现行依据、旧点观察轨迹",
+    "m15 经办人 recovered 关闭 finding",
+    "m16 audit/verify 全量重放"
+  ]
+}

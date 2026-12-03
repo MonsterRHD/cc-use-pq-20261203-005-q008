@@ -1,0 +1,108 @@
+{
+  "id": "q008-policy-20261203",
+  "effectiveAt": "2026-12-03T07:00:00.000Z",
+  "observers": [
+    {
+      "id": "desk-west",
+      "publicKey": "MCowBQYDK2VwAyEAq3eizJB57wkr6KBJk6-vNm2L7p43g4sc5u_XSJUWH-8",
+      "sites": [
+        "market-west"
+      ]
+    },
+    {
+      "id": "desk-north",
+      "publicKey": "MCowBQYDK2VwAyEAPGCNnJ3YUsdr8bR2yjcXwGtT2AMY2c1QXGZ5inUUWNA",
+      "sites": [
+        "market-north"
+      ]
+    },
+    {
+      "id": "desk-south",
+      "publicKey": "MCowBQYDK2VwAyEAWm7VNXBmE2IG-GEgo3TBicAaGgm9hAOvt1pZ0E91nQY",
+      "sites": [
+        "market-south"
+      ]
+    }
+  ],
+  "profiles": [
+    {
+      "id": "current",
+      "roots": [
+        "22272374c693a83bc929fc1d33f9329fec079d96c112e75d290b79462bab0124"
+      ],
+      "versions": [
+        "TLSv1.2",
+        "TLSv1.3"
+      ],
+      "signatures": [
+        "ecdsa-sha256",
+        "rsa-sha256"
+      ],
+      "ciphers": [
+        "aes-128-gcm",
+        "aes-256-gcm"
+      ],
+      "maxChain": 3,
+      "maxEvidenceMinutes": 180,
+      "maxClockUncertaintySeconds": 60,
+      "minimumRemainingMinutes": 15
+    },
+    {
+      "id": "legacy-access",
+      "roots": [
+        "a9f617fe51139514fa5574096f63c54eaefdca6ff3f1e158a36343949e06b045"
+      ],
+      "versions": [
+        "TLSv1.2"
+      ],
+      "signatures": [
+        "rsa-sha256"
+      ],
+      "ciphers": [
+        "aes-128-gcm"
+      ],
+      "maxChain": 3,
+      "maxEvidenceMinutes": 180,
+      "maxClockUncertaintySeconds": 60,
+      "minimumRemainingMinutes": 15
+    }
+  ],
+  "sites": [
+    {
+      "id": "market-west",
+      "services": [
+        {
+          "id": "appointments",
+          "hostname": "slots.west.example",
+          "profiles": [
+            "current"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "market-north",
+      "services": [
+        {
+          "id": "appointments",
+          "hostname": "slots.north.example",
+          "profiles": [
+            "legacy-access"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "market-south",
+      "services": [
+        {
+          "id": "appointments",
+          "hostname": "slots.south.example",
+          "profiles": [
+            "current"
+          ]
+        }
+      ]
+    }
+  ]
+}

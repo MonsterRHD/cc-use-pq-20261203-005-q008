@@ -9,6 +9,10 @@ import { bookMaintenance, closeMaintenance, inspectMaintenance, maintenanceStatu
 import { activePolicy, initializePolicy, previousPolicy, proposePolicy, resolvePolicy, showProposal } from './operations/policy-review.mjs';
 import { evaluate, fleet } from './operations/readiness.mjs';
 import { timeline } from './operations/timeline.mjs';
+import {
+  endpointCoverage, endpointCoverageForScope, endpointEvidenceTrail, listEndpoints,
+  activateEndpoint, registerEndpoint, registerRoute, stopEndpoint,
+} from './operations/endpoints.mjs';
 
 export const commands = {
   initialize: '登记初始政策',
@@ -30,6 +34,16 @@ export const commands = {
   finding: '定位异常依据和办理历史',
   audit: '分页查看审计摘要',
   verify: '验证历史完整性并在内存重放',
+  'endpoint-register': '登记场站可送达的实际接入点（计划/在用/已停流）',
+  'endpoint-activate': '凭该点名下的可用握手证据启用计划接入点',
+  'endpoint-stop': '停止本场站某接入点送流（不影响他站同一接入点）',
+  'routing-register': '登记合成路由分派说明（终端组分派到哪些接入点）',
+  'route-register': '登记路由分派说明（routing-register 别名）',
+  'endpoint-list': '查询接入点登记状态与跨站关联',
+  endpoints: '查询接入点登记状态（endpoint-list 别名）',
+  'endpoint-coverage': '按实际接入点核对终端组证据覆盖并点名缺失点',
+  'endpoint-readiness': '按接入点核对覆盖（endpoint-coverage 别名）',
+  'endpoint-evidence': '查询某接入点名下的握手观察轨迹',
 };
 
 function identifierRequest(raw, label) {
@@ -83,6 +97,15 @@ export class TerminalTrust {
           return openFinding(journal, body, at);
         case 'finding-resolve':
           return resolveFinding(journal, body, at);
+        case 'endpoint-register':
+          return registerEndpoint(journal, body, at);
+        case 'endpoint-activate':
+          return activateEndpoint(journal, body, at);
+        case 'endpoint-stop':
+          return stopEndpoint(journal, body, at);
+        case 'routing-register':
+        case 'route-register':
+          return registerRoute(journal, body, at);
         default:
           throw new Error('未知写入操作');
       }
@@ -113,7 +136,9 @@ export class TerminalTrust {
         const { reference, known } = viewTime(raw, at);
         const policy = activePolicy(journal, reference, known);
         const former = previousPolicy(journal, policy, known);
-        return evaluate(journal, policy, scope, reference, known, { previousPolicy: former });
+        const result = evaluate(journal, policy, scope, reference, known, { previousPolicy: former });
+        const endpointCoverage = endpointCoverageForScope(journal, policy, scope, reference, known);
+        return endpointCoverage ? { ...result, endpointCoverage } : result;
       }
       case 'fleet': {
         record(raw, 'fleet', [], ['reference', 'knownAt', 'site', 'service', 'profile']);
@@ -134,6 +159,27 @@ export class TerminalTrust {
       }
       case 'audit':
         return auditPage(journal, raw);
+      case 'endpoint-list':
+      case 'endpoints': {
+        record(raw, 'endpoint-list', [], ['site', 'service', 'endpoint', 'reference', 'knownAt']);
+        const { reference, known } = viewTime(raw, at);
+        const { reference: _reference, knownAt: _knownAt, ...query } = raw;
+        return listEndpoints(journal, query, reference, known);
+      }
+      case 'endpoint-coverage':
+      case 'endpoint-readiness': {
+        record(raw, 'endpoint-coverage', ['site'], ['service', 'profile', 'reference', 'knownAt']);
+        const { reference, known } = viewTime(raw, at);
+        const policy = activePolicy(journal, reference, known);
+        const { reference: _reference, knownAt: _knownAt, ...query } = raw;
+        return endpointCoverage(journal, policy, query, reference, known);
+      }
+      case 'endpoint-evidence': {
+        record(raw, 'endpoint-evidence', ['id', 'site', 'service'], ['reference', 'knownAt']);
+        const { reference, known } = viewTime(raw, at);
+        const { reference: _reference, knownAt: _knownAt, ...query } = raw;
+        return endpointEvidenceTrail(journal, query, reference, known);
+      }
       case 'verify': {
         record(raw, 'verify', [], ['anchor']);
         const projection = new TerminalTrust(':memory:');
@@ -154,6 +200,7 @@ export class TerminalTrust {
     if ([
       'initialize', 'ingest', 'policy-propose', 'policy-resolve', 'maintenance-book',
       'maintenance-close', 'finding-open', 'finding-resolve',
+      'endpoint-register', 'endpoint-activate', 'endpoint-stop', 'routing-register', 'route-register',
     ].includes(command)) return this.write(command, raw, at);
     return this.#journal.snapshot(() => this.#read(command, raw, at));
   }

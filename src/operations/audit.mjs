@@ -34,6 +34,35 @@ export function publicEvent(event) {
     case 'maintenance-close':
       outcome = event.body.outcome;
       break;
+    case 'endpoint':
+      outcome = {
+        endpoint: event.body.registration.id,
+        site: event.body.registration.site,
+        service: event.body.registration.service,
+        state: event.body.registration.state,
+        approved: event.body.registration.approved,
+      };
+      break;
+    case 'endpoint-state':
+      outcome = {
+        endpoint: event.body.request.id,
+        site: event.body.request.site,
+        service: event.body.request.service,
+        action: event.body.action,
+        from: event.body.from,
+        to: event.body.to,
+        crossSite: event.body.crossSite ?? [],
+      };
+      break;
+    case 'route':
+      outcome = {
+        route: event.body.request.id,
+        effectiveAt: event.body.request.effectiveAt,
+        site: event.body.request.site,
+        service: event.body.request.service,
+        assignments: event.body.request.assignments,
+      };
+      break;
     default:
       throw new Error('未知审计事件');
   }
@@ -82,10 +111,14 @@ function replayOperation(projection, kind, body, at) {
     'finding-close': 'finding-resolve',
     maintenance: 'maintenance-book',
     'maintenance-close': 'maintenance-close',
+    endpoint: 'endpoint-register',
+    route: 'routing-register',
   };
   if (kind === 'observation') projection.write('ingest', body.receipt, at);
   else if (kind === 'policy') projection.write(body.origin === 'initialize' ? 'initialize' : 'policy-resolve', body.request, at);
-  else {
+  else if (kind === 'endpoint-state') {
+    projection.write(body.action === 'stop' ? 'endpoint-stop' : 'endpoint-activate', body.request, at);
+  } else {
     requireThat(Object.hasOwn(actions, kind), 'unknown_event', '审计中存在未知事件');
     projection.write(actions[kind], body.request, at);
   }

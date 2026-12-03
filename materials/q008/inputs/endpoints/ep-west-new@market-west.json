@@ -1,0 +1,15 @@
+{
+  "id": "ep-west-new",
+  "operator": "ops-west",
+  "site": "market-west",
+  "service": "appointments",
+  "hostname": "slots.west.example",
+  "address": "203.0.113.20:8443",
+  "label": "西场站新接入点：现行根与现代套件",
+  "state": "planned",
+  "approved": true,
+  "basis": "q008-rollout-approval-2026-12-03",
+  "profiles": [
+    "current"
+  ]
+}

@@ -1,0 +1,15 @@
+{
+  "id": "ep-south-new",
+  "operator": "ops-south",
+  "site": "market-south",
+  "service": "appointments",
+  "hostname": "slots.south.example",
+  "address": "203.0.113.32:8443",
+  "label": "南场站新接入点（已登记并进入分派，尚未取得握手观察）",
+  "state": "active",
+  "approved": true,
+  "basis": "south-approval-2026-12",
+  "profiles": [
+    "current"
+  ]
+}

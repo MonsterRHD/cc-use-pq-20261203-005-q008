@@ -1,0 +1,16 @@
+{
+  "id": "q008-route-north-r1",
+  "operator": "dispatch-ops",
+  "effectiveAt": "2026-12-03T07:02:00.000Z",
+  "site": "market-north",
+  "service": "appointments",
+  "assignments": [
+    {
+      "profile": "legacy-access",
+      "endpoints": [
+        "ep-shared-01"
+      ]
+    }
+  ],
+  "note": "北场站分派仍指向共享接入点 ep-shared-01"
+}

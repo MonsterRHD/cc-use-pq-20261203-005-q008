@@ -1,0 +1,15 @@
+{
+  "ok": true,
+  "verifySequence": 18,
+  "missingSite": "market-south",
+  "missingEndpoint": "ep-south-new",
+  "westCoverageBeforeCutoverReady": false,
+  "westCoverageAfterCutoverReady": true,
+  "oldWestState": "stopped",
+  "northSharedState": "active",
+  "northCoverageReady": true,
+  "oldCertificateStatus": "other_path",
+  "findingStatus": "recovered",
+  "transcript": "/workspace/materials/q008/result/transcript.json",
+  "report": "/workspace/materials/q008/result/REPORT.md"
+}

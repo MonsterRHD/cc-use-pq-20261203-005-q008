@@ -1,0 +1,15 @@
+{
+  "id": "ep-shared-01",
+  "operator": "ops-north",
+  "site": "market-north",
+  "service": "appointments",
+  "hostname": "slots.north.example",
+  "address": "203.0.113.10:8443",
+  "label": "北场站仍在送流的同一共享接入点（本站 legacy-access 组仍获准）",
+  "state": "active",
+  "approved": true,
+  "basis": "north-legacy-approval-2026-11",
+  "profiles": [
+    "legacy-access"
+  ]
+}

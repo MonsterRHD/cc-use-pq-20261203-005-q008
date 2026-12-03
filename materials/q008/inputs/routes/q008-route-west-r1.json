@@ -1,0 +1,17 @@
+{
+  "id": "q008-route-west-r1",
+  "operator": "dispatch-ops",
+  "effectiveAt": "2026-12-03T07:02:00.000Z",
+  "site": "market-west",
+  "service": "appointments",
+  "assignments": [
+    {
+      "profile": "current",
+      "endpoints": [
+        "ep-shared-01",
+        "ep-west-new"
+      ]
+    }
+  ],
+  "note": "合成路由分派说明：同一主机名 slots.west.example 后两处可选接入点分流，终端可能被分到旧点或新点"
+}

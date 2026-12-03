@@ -15,6 +15,16 @@ export function registerObservation(journal, policyAt, request, at) {
   requireThat(at - receipt.capturedAt <= 30 * day, 'observation_too_old', '来件超过三十日归档窗口');
   const policy = policyAt(receipt.capturedAt, at);
   const target = authenticate(receipt, policy);
+  if (receipt.body.endpoint) {
+    // The endpoint discriminator must name a registered access point at this
+    // station/service and be one the point is registered to serve; otherwise
+    // the evidence cannot be attributed to any actual access point.
+    const key = `${receipt.body.scope.site}/${receipt.body.scope.service}/${receipt.body.endpoint}`;
+    const registered = journal.latest('endpoint', key, at)?.body.registration ?? null;
+    requireThat(registered, 'unknown_endpoint', '观察声明的接入点未在该场站登记');
+    requireThat(registered.profiles.includes(receipt.body.scope.profile), 'endpoint_scope_mismatch',
+      '该接入点未登记服务此终端组');
+  }
   const verdict = classify(receipt, target, receipt.capturedAt);
   const identity = observationIdentity(receipt);
   const summary = {

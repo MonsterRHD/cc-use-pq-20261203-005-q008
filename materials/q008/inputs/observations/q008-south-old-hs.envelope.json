@@ -1,0 +1,49 @@
+{
+  "body": {
+    "id": "q008-south-old-hs",
+    "observer": "desk-south",
+    "scope": {
+      "site": "market-south",
+      "service": "appointments",
+      "profile": "current"
+    },
+    "capturedAt": "2026-12-03T07:09:00.000Z",
+    "sni": "slots.south.example",
+    "endpoint": "ep-south-old",
+    "clock": {
+      "offsetLowSeconds": -2,
+      "offsetHighSeconds": 2,
+      "driftPpm": 0
+    },
+    "reply": {
+      "kind": "handshake",
+      "anchor": "22272374c693a83bc929fc1d33f9329fec079d96c112e75d290b79462bab0124",
+      "pathVerified": true,
+      "tlsVersion": "TLSv1.3",
+      "cipher": "aes-128-gcm",
+      "chain": [
+        {
+          "id": "6254143999d803861e4cf2c29bf67d834cba113838f59fe9dbe5b32acb2a6438",
+          "issuer": "3fe878b7ff7f8dd3dc7c6aaf3ccf69f8c43baa521efdc3665b51dc86b2ebe461",
+          "notBefore": "2026-12-03T05:00:00.000Z",
+          "notAfter": "2026-12-03T12:00:00.000Z",
+          "signature": "ecdsa-sha256",
+          "usage": "server",
+          "names": [
+            "slots.south.example"
+          ]
+        },
+        {
+          "id": "3fe878b7ff7f8dd3dc7c6aaf3ccf69f8c43baa521efdc3665b51dc86b2ebe461",
+          "issuer": "22272374c693a83bc929fc1d33f9329fec079d96c112e75d290b79462bab0124",
+          "notBefore": "2026-12-03T05:00:00.000Z",
+          "notAfter": "2026-12-03T12:00:00.000Z",
+          "signature": "ecdsa-sha256",
+          "usage": "ca",
+          "names": []
+        }
+      ]
+    }
+  },
+  "signature": "OYymQioWdfcipZwqcsBo1MJNd-liAC_xP2grN2t6qHD-WYBY0LAjaNB03aYyf8yakKKTwY51FKKaWO4i25NrAg"
+}

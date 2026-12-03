@@ -1,0 +1,17 @@
+{
+  "id": "q008-route-south-r1",
+  "operator": "dispatch-ops",
+  "effectiveAt": "2026-12-03T07:03:00.000Z",
+  "site": "market-south",
+  "service": "appointments",
+  "assignments": [
+    {
+      "profile": "current",
+      "endpoints": [
+        "ep-south-old",
+        "ep-south-new"
+      ]
+    }
+  ],
+  "note": "南场站分派包含新旧两点；新点证据暂缺"
+}

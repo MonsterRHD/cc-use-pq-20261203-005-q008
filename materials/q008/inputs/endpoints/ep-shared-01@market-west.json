@@ -1,0 +1,15 @@
+{
+  "id": "ep-shared-01",
+  "operator": "ops-west",
+  "site": "market-west",
+  "service": "appointments",
+  "hostname": "slots.west.example",
+  "address": "203.0.113.10:8443",
+  "label": "西场站旧接入点：旧根配置的共享网关（与北场站同一接入点标识）",
+  "state": "active",
+  "approved": false,
+  "basis": "grandfathered:2026-01 旧核准（legacy-access 旧配置），西场站现行 current 组不再获准",
+  "profiles": [
+    "current"
+  ]
+}
